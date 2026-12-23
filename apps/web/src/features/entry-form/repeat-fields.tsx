@@ -6,7 +6,7 @@ import { splitCents } from '@hestia/money';
 import { useTranslations } from 'next-intl';
 import { Segmented, Switch } from '@/design/choices';
 import { Select } from '@/design/select';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import type { Draft } from './draft';
 import { MonthSelect } from './month-select';
 

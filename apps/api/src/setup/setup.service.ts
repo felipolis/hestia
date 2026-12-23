@@ -1,6 +1,7 @@
 import type {
   Category,
   CategoryInput,
+  Currency,
   HomeSettingsInput,
   HomeSetup,
   PaymentMethod,
@@ -36,7 +37,7 @@ export class SetupService {
     return this.homes.run(userId, async (transaction) => {
       const home = await transaction
         .selectFrom('homes')
-        .select(['opening_balance', 'onboarded_at'])
+        .select(['opening_balance', 'currency', 'onboarded_at'])
         .where('id', '=', homeId)
         .executeTakeFirstOrThrow();
       const categories = await transaction
@@ -54,6 +55,7 @@ export class SetupService {
         .orderBy('id')
         .execute();
       return {
+        currency: home.currency as Currency,
         openingBalance: home.opening_balance,
         onboarded: home.onboarded_at !== null,
         categories: categories as Category[],
@@ -82,6 +84,13 @@ export class SetupService {
         })
         .where('id', '=', homeId)
         .execute(),
+    );
+  }
+
+  /** Only the way of writing: every amount keeps its number. */
+  async changeCurrency({ userId, homeId }: HomeMember, currency: Currency): Promise<void> {
+    await this.homes.run(userId, (transaction) =>
+      transaction.updateTable('homes').set({ currency }).where('id', '=', homeId).execute(),
     );
   }
 

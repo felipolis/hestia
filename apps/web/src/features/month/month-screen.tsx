@@ -17,7 +17,7 @@ import { Button } from '@/design/button';
 import { Segmented } from '@/design/choices';
 import { useEntryDialog } from '@/features/entry-form/entry-dialog';
 import { EmptyState, LoadProblem } from '@/features/shell/screen-parts';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { queries } from '@/lib/queries';
 import { usePreference } from '@/lib/use-preference';
 import { useSetup } from '@/lib/use-setup';

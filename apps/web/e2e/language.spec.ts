@@ -3,7 +3,7 @@ import { newEmail, PASSWORD, readCode, toComeAlive, watchProblems } from './supp
 
 test.use({ locale: 'en-US' });
 
-test('speaks the language of the browser until the person chooses another', async ({ page }) => {
+test('speaks the language and counts in the currency the person chooses', async ({ page }) => {
   const problems = watchProblems(page);
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -35,10 +35,11 @@ test('speaks the language of the browser until the person chooses another', asyn
   await toComeAlive(next);
   await page.getByLabel('All your accounts together').fill('123456');
   await expect(page.getByLabel('All your accounts together')).toHaveValue('1,234.56');
+  await expect(page.getByRole('radio', { name: 'Dollar ($)' })).toBeChecked();
   await next.click();
   await next.click();
   await page.getByRole('button', { name: 'Open my month' }).click();
-  await expect(page.getByRole('region', { name: 'Month balance' })).toContainText('1,234.56');
+  await expect(page.getByRole('region', { name: 'Month balance' })).toContainText('$1,234.56');
 
   // Signed in, the account keeps it.
   await page.goto('/settings');
@@ -47,6 +48,15 @@ test('speaks the language of the browser until the person chooses another', asyn
   await expect(page.getByRole('heading', { name: 'Ajustes', level: 1 })).toBeVisible();
   await page.context().clearCookies({ name: 'hestia-locale' });
   await page.goto('/month');
-  await expect(page.getByRole('region', { name: 'Saldo do mês' })).toContainText('1.234,56');
+  await expect(page.getByRole('region', { name: 'Saldo do mês' })).toContainText(/US\$\s1\.234,56/);
+
+  // The currency is another choice, and the amount stays the same.
+  await page.goto('/settings');
+  await toComeAlive(page.getByRole('button', { name: 'Sair', exact: true }));
+  const kept = page.waitForResponse((answer) => answer.url().endsWith('/setup/currency'));
+  await page.getByText('Real (R$)', { exact: true }).click();
+  expect((await kept).status()).toBe(204);
+  await page.goto('/month');
+  await expect(page.getByRole('region', { name: 'Saldo do mês' })).toContainText(/R\$\s1\.234,56/);
   expect(problems).toEqual([]);
 });

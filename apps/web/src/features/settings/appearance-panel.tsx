@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { Segmented } from '@/design/choices';
 import { applyTheme, type Theme } from '@/lib/theme';
 import { LANGUAGE_NAMES, useChangeLocale } from '@/lib/use-change-locale';
+import { CurrencyChoice } from './currency-choice';
 import { Panel } from './panel';
 
 const THEMES = [
@@ -43,6 +44,7 @@ export function AppearancePanel({ initial }: { initial: Theme }) {
         />
         <p className="text-sm text-soft">{t('languageHint')}</p>
       </div>
+      <CurrencyChoice />
     </Panel>
   );
 }

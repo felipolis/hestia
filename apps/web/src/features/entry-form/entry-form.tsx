@@ -21,7 +21,7 @@ import { CategoryTile, ColorDot } from '@/design/swatches';
 import { useToast } from '@/design/toast';
 import { PaymentMethodDialog } from '@/features/cards/payment-method-dialog';
 import { CategoryDialog } from '@/features/settings/category-dialog';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
 import { useMoneyChange } from '@/lib/use-money-change';

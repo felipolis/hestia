@@ -17,7 +17,7 @@ import type { ReactNode } from 'react';
 import { Button } from '@/design/button';
 import { CategoryTile, ColorDot } from '@/design/swatches';
 import { useEntryDialog } from '@/features/entry-form/entry-dialog';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { useSetup } from '@/lib/use-setup';
 import { EntryRow } from './entry-row';
 import type { EntryGroup, GroupKind } from './groups';

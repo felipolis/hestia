@@ -10,7 +10,8 @@ import { useId } from 'react';
 import { Button } from 'react-aria-components';
 import { CategoryTile } from '@/design/swatches';
 import { useEntryDialog } from '@/features/entry-form/entry-dialog';
-import { type Format, useFormat } from '@/i18n/format';
+import type { Format } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { usePreference } from '@/lib/use-preference';
 import { useSetup } from '@/lib/use-setup';
 

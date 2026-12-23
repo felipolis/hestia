@@ -14,7 +14,7 @@ import { Dialog } from '@/design/dialog';
 import { MoneyField } from '@/design/money-field';
 import { Notice } from '@/design/notice';
 import { useToast } from '@/design/toast';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
 import { useSetup } from '@/lib/use-setup';

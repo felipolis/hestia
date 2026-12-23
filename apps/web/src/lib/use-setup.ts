@@ -12,6 +12,7 @@ export function useSetup() {
   const paymentMethods: PaymentMethod[] = data?.paymentMethods ?? NONE;
   return useMemo(
     () => ({
+      currency: data?.currency ?? null,
       openingBalance: data?.openingBalance ?? 0,
       categories,
       paymentMethods,

@@ -1,6 +1,6 @@
 import { type ImportInput, LOCALES } from '@hestia/contracts';
 import { type Cents, type Month, parseCents } from '@hestia/money';
-import { FORMATS } from '@/i18n/format';
+import { DATE_FORMATS } from '@/i18n/format';
 
 type Cell = string | number | boolean | Date | null;
 export interface Tab {
@@ -64,7 +64,7 @@ function monthOfTab(name: string, data: Cell[][]): Month | null {
   const year = title.map(String).find((cell) => /^20\d{2}$/.test(cell.trim()));
   const number = MONTH_NUMBERS.find((candidate) =>
     LOCALES.some((locale) => {
-      const name = plain(FORMATS[locale].monthName(`2000-${candidate}`));
+      const name = plain(DATE_FORMATS[locale].monthName(`2000-${candidate}`));
       return title.some((cell) => plain(cell) === name);
     }),
   );

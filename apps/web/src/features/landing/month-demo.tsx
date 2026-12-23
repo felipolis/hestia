@@ -5,8 +5,8 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { EntryRow } from '@/features/month/entry-row';
 import { groupEntries } from '@/features/month/groups';
-import { useFormat } from '@/i18n/format';
 import type { Messages } from '@/i18n/messages';
+import { useFormat } from '@/i18n/use-format';
 
 type DemoName = keyof Messages['landing']['demo'];
 

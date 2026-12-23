@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { HomeCurrency } from '@/features/shell/home-currency';
 import { Providers } from '@/features/shell/providers';
 import { WelcomeFlow } from '@/features/welcome/welcome-flow';
 import { titled } from '@/i18n/titled';
@@ -15,7 +16,9 @@ export default async function WelcomePage() {
   return (
     <Providers>
       <Preload queries={[queries.setup(askFor)]}>
-        <WelcomeFlow name={me.name} />
+        <HomeCurrency>
+          <WelcomeFlow name={me.name} />
+        </HomeCurrency>
       </Preload>
     </Providers>
   );

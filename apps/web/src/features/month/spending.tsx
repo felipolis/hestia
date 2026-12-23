@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Segmented } from '@/design/choices';
 import { CategoryTile, ColorDot } from '@/design/swatches';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { useSetup } from '@/lib/use-setup';
 import { groupEntries } from './groups';
 import { useGroupName } from './use-group-name';

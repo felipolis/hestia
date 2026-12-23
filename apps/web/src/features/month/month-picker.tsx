@@ -10,7 +10,8 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button as AriaButton, Dialog, DialogTrigger, Popover } from 'react-aria-components';
 import { IconButton } from '@/design/button';
-import { capitalize, useFormat } from '@/i18n/format';
+import { capitalize } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 const arrowClass =
   'focus-ring grid size-11 shrink-0 place-items-center rounded-full bg-plum text-moonlight transition-colors hover:bg-[#5e2a65]';

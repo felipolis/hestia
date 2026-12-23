@@ -10,7 +10,7 @@ import { Button as AriaButton, Checkbox } from 'react-aria-components';
 import { HearthMark } from '@/design/brand';
 import { Money } from '@/design/money';
 import { CategoryTile, ColorDot } from '@/design/swatches';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 function useRepeatText({ repeat }: Entry): string | null {
   const t = useTranslations('entry');

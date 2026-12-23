@@ -106,6 +106,7 @@ describe('language', () => {
     expect(browser.cookies.get('hestia-locale')).toBe('en');
     const { body: setup } = await browser.get<HomeSetup>('/setup');
     expect(setup.categories.at(-1)?.name).toBe('Other');
+    expect(setup.currency).toBe('USD');
   });
 
   it('follows the account to another browser once it is changed', async () => {

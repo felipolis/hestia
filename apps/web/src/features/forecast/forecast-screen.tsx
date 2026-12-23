@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Notice } from '@/design/notice';
 import { EmptyState, LoadProblem, ScreenTitle } from '@/features/shell/screen-parts';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { queries } from '@/lib/queries';
 import { ForecastChart } from './forecast-chart';
 

@@ -342,6 +342,21 @@ describe('import', () => {
   });
 });
 
+describe('currency', () => {
+  it('changes how the home writes money, and no amount', async () => {
+    const browser = await newPerson();
+    await add(browser, { amount: 20000 });
+    const { balance } = await month(browser);
+    expect((await browser.get<HomeSetup>('/setup')).body.currency).toBe('BRL');
+
+    expect((await browser.put('/setup/currency', { currency: 'USD' })).status).toBe(204);
+    expect((await browser.put('/setup/currency', { currency: 'XYZ' })).status).toBe(400);
+    expect((await browser.get<HomeSetup>('/setup')).body.currency).toBe('USD');
+    expect((await month(browser)).balance).toEqual(balance);
+    expect((await marina.get<HomeSetup>('/setup')).body.currency).toBe('BRL');
+  });
+});
+
 describe('what the person arranges', () => {
   it('keeps “Outros” at the end and deletes only what nobody uses', async () => {
     const browser = await newPerson();

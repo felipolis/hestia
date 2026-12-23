@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 /** A round step that cuts the range in about four. */
 function niceStep(range: number): number {

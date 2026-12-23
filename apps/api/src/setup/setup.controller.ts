@@ -1,6 +1,7 @@
 import {
   archiveSchema,
   type CategoryInput,
+  type Currency,
   categoryInputSchema,
   type HomeSettingsInput,
   type HomeSetup,
@@ -8,6 +9,7 @@ import {
   idParamSchema,
   type PaymentMethodInput,
   paymentMethodInputSchema,
+  updateCurrencySchema,
 } from '@hestia/contracts';
 import {
   Body,
@@ -41,6 +43,15 @@ export class SetupController {
     @Body({ schema: homeSettingsSchema }) input: HomeSettingsInput,
   ): Promise<void> {
     return this.setup.saveSettings(session, input);
+  }
+
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Put('currency')
+  changeCurrency(
+    @CurrentSession() session: Session,
+    @Body({ schema: updateCurrencySchema }) { currency }: { currency: Currency },
+  ): Promise<void> {
+    return this.setup.changeCurrency(session, currency);
   }
 
   @Post('categories')

@@ -260,13 +260,11 @@ export class AccountService {
     const { userId, homeId } = session;
     const user = await this.accounts.getById(userId);
     const home = await this.homes.run(userId, async (transaction) => ({
-      openingBalanceInCents: (
-        await transaction
-          .selectFrom('homes')
-          .select('opening_balance')
-          .where('id', '=', homeId)
-          .executeTakeFirstOrThrow()
-      ).opening_balance,
+      ...(await transaction
+        .selectFrom('homes')
+        .select(['currency', 'opening_balance as openingBalanceInCents'])
+        .where('id', '=', homeId)
+        .executeTakeFirstOrThrow()),
       categories: await transaction
         .selectFrom('categories')
         .selectAll()

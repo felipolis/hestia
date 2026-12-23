@@ -62,7 +62,12 @@ export interface Schema {
   };
   rate_limits: { key: string; window_start: Date; hits: number };
   imports: { home_id: string; id: string; imported: number };
-  homes: { id: string; opening_balance: number; onboarded_at: Date | null };
+  homes: {
+    id: string;
+    opening_balance: number;
+    currency: Generated<string>;
+    onboarded_at: Date | null;
+  };
   home_members: { home_id: string; user_id: string };
   categories: {
     id: Generated<string>;

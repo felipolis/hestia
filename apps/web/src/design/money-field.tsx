@@ -4,7 +4,7 @@ import { type Cents, MAX_CENTS } from '@hestia/money';
 import clsx from 'clsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Input, Label, TextField } from 'react-aria-components';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { FieldMessages, inputClass, labelClass } from './field';
 
 function moveCaretToEnd(input: HTMLInputElement): void {
@@ -34,7 +34,8 @@ export function MoneyField({
 }) {
   // Zero has no sign to keep, so a minus typed before the digits waits here for them.
   const [startsNegative, setStartsNegative] = useState(false);
-  const shown = useFormat().amount(value || (startsNegative ? -0 : 0));
+  const format = useFormat();
+  const shown = format.amount(value || (startsNegative ? -0 : 0));
   const input = useRef<HTMLInputElement>(null);
   // The digits only make sense from the right, so the caret goes back there after each one.
   // biome-ignore lint/correctness/useExhaustiveDependencies: it answers to what is shown
@@ -68,7 +69,7 @@ export function MoneyField({
             big && 'font-display font-semibold text-xl',
           )}
         >
-          R$
+          {format.symbol}
         </span>
         <Input
           ref={input}
@@ -83,7 +84,9 @@ export function MoneyField({
           }}
           className={clsx(
             inputClass,
-            big ? 'min-h-18 pl-14 font-bold font-display text-4xl' : 'pl-11 font-semibold',
+            big ? 'min-h-18 font-bold font-display text-4xl' : 'font-semibold',
+            // “US$” takes more room than “R$”.
+            format.symbol.length > 2 ? (big ? 'pl-17' : 'pl-13') : big ? 'pl-14' : 'pl-11',
           )}
         />
       </div>

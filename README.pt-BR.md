@@ -36,7 +36,7 @@ O nome vem da deusa grega da lareira, o centro da casa.
 | 🔭 **Um ano à frente**          | Previsão de doze meses com tudo o que você já sabe.                                                                                       |
 | 🗂️ **Do seu jeito de olhar**    | Agrupe as saídas por repetição, pagamento, categoria ou situação.                                                                         |
 | 📄 **Traga sua planilha**       | Uma aba por mês? A Hestia lê o arquivo no seu navegador, sem enviar, e monta tudo.                                                        |
-| 🌍 **Português e inglês**       | Segue o seu navegador, e você troca quando quiser. Os valores, por enquanto, são em reais.                                                |
+| 🌍 **Português e inglês**       | Segue o seu navegador, e você troca quando quiser. Real, dólar ou euro: a moeda é uma escolha à parte.                                    |
 
 <p align="center">
   <img src="docs/images/pt-BR/phone-month.png" alt="O mês no celular" width="30%">

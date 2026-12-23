@@ -46,6 +46,13 @@ export const en = {
     undo: 'Undo',
     unarchive: 'Use {name} again',
   },
+  currency: {
+    label: 'Currency',
+    BRL: 'Real',
+    USD: 'Dollar',
+    EUR: 'Euro',
+    hint: 'Only the symbol changes. The amounts stay the same, with no conversion.',
+  },
   navigation: {
     add: 'New entry',
     footer: 'Footer',
@@ -494,7 +501,7 @@ export const en = {
     sections: 'Sections of the settings',
     categories: 'Categories',
     data: 'Your data',
-    appearance: 'Look and language',
+    appearance: 'Look, language and currency',
     account: 'Account',
     security: 'Security',
     categoriesText:

@@ -1,9 +1,11 @@
+'use client';
+
 import type { Color } from '@hestia/contracts';
 import type { Cents } from '@hestia/money';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import { colorValue } from '@/design/swatches';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 const RINGS = [150, 112, 74, 36];
 

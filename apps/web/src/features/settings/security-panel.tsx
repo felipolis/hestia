@@ -20,7 +20,7 @@ import { Field } from '@/design/field';
 import { Notice } from '@/design/notice';
 import { useToast } from '@/design/toast';
 import { PasswordField } from '@/features/entrance/sign-up';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { api } from '@/lib/api';
 import { addPasskey } from '@/lib/passkeys';
 import { queries } from '@/lib/queries';

@@ -1,5 +1,7 @@
+'use client';
+
 import type { Cents } from '@hestia/money';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 /** An amount with its cents in a smaller size: the eye goes to what matters. */
 export function Money({ cents, className }: { cents: Cents; className?: string }) {

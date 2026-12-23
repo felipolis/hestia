@@ -1,8 +1,10 @@
+'use client';
+
 import type { Cents, MonthBalance } from '@hestia/money';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import { Money } from '@/design/money';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 function Figure({
   label,

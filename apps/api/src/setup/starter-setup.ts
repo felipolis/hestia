@@ -1,4 +1,9 @@
-import type { CategoryInput, Locale, PaymentMethodInput } from '@hestia/contracts';
+import {
+  type CategoryInput,
+  DEFAULT_CURRENCIES,
+  type Locale,
+  type PaymentMethodInput,
+} from '@hestia/contracts';
 import { sql } from 'kysely';
 import type { HestiaTransaction } from '../database/database.js';
 
@@ -68,6 +73,11 @@ export async function addStarterSetup(
   );
   const home_id = created.rows[0]?.id;
   if (!home_id) throw new Error('create_home returned nothing');
+  await transaction
+    .updateTable('homes')
+    .set({ currency: DEFAULT_CURRENCIES[locale] })
+    .where('id', '=', home_id)
+    .execute();
   await transaction
     .insertInto('categories')
     .values(CATEGORIES.map(({ name, ...rest }) => ({ home_id, name: name[locale], ...rest })))

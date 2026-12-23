@@ -3,7 +3,7 @@
 import { FORECAST_MONTHS } from '@hestia/contracts';
 import { addMonths, type Month, monthOf, monthRange, today } from '@hestia/money';
 import { Select } from '@/design/select';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 const PAST_MONTHS = 24;
 

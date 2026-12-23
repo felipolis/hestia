@@ -36,7 +36,7 @@ It is named after the Greek goddess of the hearth, the center of the house.
 | 🔭 **A year ahead**            | A twelve-month forecast with everything you already know about.                                                                            |
 | 🗂️ **Your way of looking**     | Group expenses by how they repeat, how you pay, category or status.                                                                        |
 | 📄 **Bring your spreadsheet**  | One tab per month? Hestia reads the file in your browser, without uploading it, and sets everything up.                                    |
-| 🌍 **English and Portuguese**  | It follows your browser, and you can switch at any time. Amounts are in Brazilian reais for now.                                           |
+| 🌍 **English and Portuguese**  | It follows your browser, and you can switch at any time. Reais, dollars or euros: the currency is a separate choice.                       |
 
 <p align="center">
   <img src="docs/images/en/phone-month.png" alt="The month on a phone" width="30%">

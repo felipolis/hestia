@@ -8,7 +8,7 @@ import { Segmented } from '@/design/choices';
 import { Dialog } from '@/design/dialog';
 import { EntryList } from '@/features/month/entry-groups';
 import { sum } from '@/features/month/groups';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 export interface Bill {
   month: Month;

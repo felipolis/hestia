@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Label, Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 import { readFire } from '@/features/month/fire';
 import { HeatWaves } from '@/features/month/hearth';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 const INCOME = 500_000;
 const STEP = 10_000;

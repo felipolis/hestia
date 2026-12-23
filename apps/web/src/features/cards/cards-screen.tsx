@@ -13,7 +13,7 @@ import { useEntryDialog } from '@/features/entry-form/entry-dialog';
 import { sum } from '@/features/month/groups';
 import { usePaidChange } from '@/features/month/use-entry-actions';
 import { EmptyState, ScreenTitle } from '@/features/shell/screen-parts';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { api } from '@/lib/api';
 import { queries } from '@/lib/queries';
 import { useProblemText } from '@/lib/use-problem-text';

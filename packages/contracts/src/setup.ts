@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { categoryIconSchema, colorSchema } from './appearance.js';
+import type { Currency } from './currency.js';
 import { problem } from './errors.js';
 import { balanceSchema, directionSchema, text } from './primitives.js';
 
@@ -51,6 +52,7 @@ export interface Category extends CategoryInput {
   archived: boolean;
 }
 export interface HomeSetup {
+  currency: Currency;
   openingBalance: number;
   onboarded: boolean;
   paymentMethods: PaymentMethod[];

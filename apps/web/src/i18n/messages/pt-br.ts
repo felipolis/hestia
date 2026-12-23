@@ -47,6 +47,13 @@ export const ptBR: Messages = {
     undo: 'Desfazer',
     unarchive: 'Voltar a usar {name}',
   },
+  currency: {
+    label: 'Moeda',
+    BRL: 'Real',
+    USD: 'Dólar',
+    EUR: 'Euro',
+    hint: 'Muda só o símbolo. Os valores ficam iguais, sem conversão.',
+  },
   navigation: {
     add: 'Lançar',
     footer: 'Rodapé',
@@ -494,7 +501,7 @@ export const ptBR: Messages = {
     sections: 'Seções dos ajustes',
     categories: 'Categorias',
     data: 'Seus dados',
-    appearance: 'Aparência e idioma',
+    appearance: 'Aparência, idioma e moeda',
     account: 'Conta',
     security: 'Segurança',
     categoriesText: 'Troque nomes, cores e desenhos. Arquivar tira da lista sem mexer no passado.',

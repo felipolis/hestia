@@ -11,6 +11,7 @@ import { MoneyField } from '@/design/money-field';
 import { Notice } from '@/design/notice';
 import { CreditCard } from '@/features/cards/credit-card';
 import { PaymentMethodDialog } from '@/features/cards/payment-method-dialog';
+import { CurrencyChoice } from '@/features/settings/currency-choice';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
 import { useSetup } from '@/lib/use-setup';
@@ -68,6 +69,7 @@ export function WelcomeFlow({ name }: { name: string }) {
                 onChange={setOpeningBalance}
                 hint={t('allAccountsHint')}
               />
+              <CurrencyChoice />
               {next}
             </Question>
           )}

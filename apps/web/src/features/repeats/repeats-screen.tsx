@@ -12,7 +12,7 @@ import { CategoryTile, ColorDot } from '@/design/swatches';
 import { useToast } from '@/design/toast';
 import { useEntryDialog } from '@/features/entry-form/entry-dialog';
 import { EmptyState, LoadProblem, ScreenTitle } from '@/features/shell/screen-parts';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 import { api } from '@/lib/api';
 import { queries } from '@/lib/queries';
 import { useAction } from '@/lib/use-action';

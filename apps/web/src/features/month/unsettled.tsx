@@ -1,8 +1,10 @@
+'use client';
+
 import type { MonthView } from '@hestia/contracts';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Notice } from '@/design/notice';
-import { useFormat } from '@/i18n/format';
+import { useFormat } from '@/i18n/use-format';
 
 const SHOWN = 3;
 
