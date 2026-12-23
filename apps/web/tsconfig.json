@@ -1,0 +1,20 @@
+{
+  "extends": "@hestia/tsconfig/react.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "incremental": true,
+    // Biome looks for these: the types Next generates have some that nobody can remove.
+    "noUnusedLocals": false,
+    "paths": { "@/*": ["./src/*"] },
+    "plugins": [{ "name": "next" }]
+  },
+  "include": [
+    "next-env.d.ts",
+    "src",
+    "e2e",
+    "*.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

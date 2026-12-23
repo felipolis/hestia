@@ -1,0 +1,6 @@
+# The only door to the street. Caddy gets the certificate by itself and throws away any address
+# a visitor claims to have, writing the real one: the API's limits of attempts depend on it.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:4900
+}

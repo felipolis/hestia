@@ -1,0 +1,30 @@
+# The two ready-made pieces Hestia runs on. The site and the API run on the machine (turbo dev).
+# Passwords here only open a database on your own computer.
+name: hestia
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_PASSWORD: local
+    ports:
+      - 127.0.0.1:4932:5432
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./postgres/create-databases.sql:/setup/create-databases.sql:ro
+    healthcheck:
+      # Over TCP: the first boot runs a temporary server that only answers on the socket.
+      test: pg_isready --host=127.0.0.1 --username=postgres
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Receives every e-mail Hestia sends and delivers none: read them at http://localhost:4925.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - 127.0.0.1:4925:8025
+      - 127.0.0.1:4926:1025
+
+volumes:
+  postgres:

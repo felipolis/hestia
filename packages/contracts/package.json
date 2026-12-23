@@ -1,0 +1,27 @@
+{
+  "name": "@hestia/contracts",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "What the API receives and answers, shared by the server and the site",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch --preserveWatchOutput",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hestia/money": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@hestia/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

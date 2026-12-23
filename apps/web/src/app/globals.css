@@ -1,0 +1,135 @@
+@import "tailwindcss";
+/* In a layer, so the size and display classes win over the ones that come with the icons. */
+@import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
+
+/*
+ * The colors of Hestia. Names say what a color is for (paper, ink) or what it is (ember, honey).
+ * Each one holds its light and its dark value; `color-scheme` picks which.
+ */
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-paper: light-dark(#f8edf2, #1a0a1e);
+  --color-surface: light-dark(#ffffff, #29122f);
+  --color-sunken: light-dark(#f1e0e9, #200d25);
+  --color-line: light-dark(#ebd6e1, #43224c);
+  --color-edge: light-dark(#a07d9f, #8d6a96);
+  --color-ink: light-dark(#2e0f33, #fcecf4);
+  --color-soft: light-dark(#705375, #c8abd0);
+
+  /* The room at night: the same in both themes, a step lighter in the dark one. */
+  --color-night: light-dark(#2e0f33, #3a1641);
+  --color-plum: light-dark(#4a1d50, #54255c);
+  --color-moonlight: #fcecf4;
+  --color-dusk: #d3b3da;
+
+  --color-ember: #ff5533;
+  --color-ember-ink: light-dark(#bd3214, #ff8f75);
+  --color-honey: #ffb52e;
+  --color-butter: #fff0b8;
+  --color-moss: #86b94f;
+  --color-teal: #1fa187;
+  --color-teal-ink: light-dark(#0f6d5a, #5fd4bb);
+  --color-mint: #bfe9dc;
+  --color-sky: #4fb6e8;
+  --color-iris: #7f86ff;
+  --color-grape: #8a3fa0;
+  --color-rose: #ff9ebb;
+  --color-clay: #b9643f;
+  --color-slate: #7d7093;
+  --color-coal: #2e0f33;
+
+  --font-display: var(--font-gabarito), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  --radius-control: 1rem;
+  --radius-card: 1.75rem;
+  /* The mouth of the hearth: round above, almost straight below. */
+  --radius-arch: 999px 999px 0.5rem 0.5rem;
+
+  --shadow-lift: 0 2px 0 light-dark(#e6cedb, #140717);
+  --shadow-float: 0 24px 60px -12px rgb(46 15 51 / 0.35);
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-fade: fade 0.2s ease-out;
+  --animate-breathe: breathe 4s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes breathe {
+    50% {
+      transform: scale(1.018, 0.988);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button,
+  a,
+  [role="button"],
+  label:has(input) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-honey);
+    color: var(--color-coal);
+  }
+  /* biome-ignore-start lint/complexity/noImportantStyles: whoever asks for less motion wins over all */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: whoever asks for less motion wins over all */
+}
+
+/* The ring that shows where the keyboard is. */
+@utility focus-ring {
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  &:is([data-focus-visible], :focus-visible) {
+    outline-color: var(--color-iris);
+  }
+}
