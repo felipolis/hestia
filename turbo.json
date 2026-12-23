@@ -10,6 +10,9 @@
     "typecheck": {
       "dependsOn": ["^build"]
     },
+    "@hestia/api#typecheck": {
+      "dependsOn": ["^build", "build"]
+    },
     "test": {
       "dependsOn": ["^build"]
     },
