@@ -74,11 +74,12 @@ function cleanInfra(): void {
   docker('compose', '-f', 'infra/compose.yaml', 'down', '--rmi', 'all');
 }
 
-/** The images made to try the production recipe on this computer. */
+/** The images that trying the production recipe on this computer leaves, unless in use. */
 function cleanProductionImages(): void {
-  for (const name of ['hestia-api', 'hestia-web']) {
+  for (const name of ['hestia-api', 'hestia-web', 'caddy:2-alpine']) {
+    const users = linesOf(docker('ps', '--all', '--quiet', '--filter', `ancestor=${name}`));
     const images = new Set(linesOf(docker('image', 'ls', '--quiet', name)));
-    if (images.size > 0) docker('image', 'rm', ...images);
+    if (images.size > 0 && users.length === 0) docker('image', 'rm', ...images);
   }
 }
 
