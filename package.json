@@ -16,7 +16,8 @@
     "test:e2e": "turbo run test:e2e",
     "format": "biome check --write .",
     "infra:up": "node infra/up.ts",
-    "infra:down": "docker compose -f infra/compose.yaml down"
+    "infra:down": "docker compose -f infra/compose.yaml down",
+    "clean:all": "node tools/clean.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

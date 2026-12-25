@@ -103,6 +103,7 @@ packages/
   contracts/      What the site and the API agree on (Zod)
   money/          The math of money and months, depending on nothing
 infra/            Local database and mailbox, and the production setup
+tools/            Frees the disk, for `pnpm clean:all`
 docs/             Security, production and visual identity
 ```
 
@@ -119,6 +120,11 @@ Three rules hold it up:
 | `pnpm test:e2e`         | The whole site in a browser (Edge)       |
 | `pnpm format`           | Tidies the style of the code             |
 | `pnpm infra:down`       | Turns the local database and mailbox off |
+| `pnpm clean:all`        | Frees the disk, and keeps your entries   |
+
+`pnpm clean:all` deletes what can be downloaded or built again: dependencies, builds, caches and what
+Hestia leaves in Docker. The database stays. Close your editor and `pnpm dev` first; to come back, run
+`pnpm install` and `pnpm dev`.
 
 ## Taking part
 

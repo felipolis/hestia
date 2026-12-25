@@ -104,6 +104,7 @@ packages/
   contracts/      O que o site e a API combinam entre si (Zod)
   money/          As contas de dinheiro e de meses, sem depender de nada
 infra/            Banco e e-mail locais, e a produção
+tools/            Libera o disco, para o `pnpm clean:all`
 docs/             Segurança, produção e identidade visual
 ```
 
@@ -113,13 +114,18 @@ Três regras sustentam tudo:
 - Uma casa nunca vê a outra, mesmo que o código erre (row-level security).
 - E-mails e tarefas entram na fila na mesma transação que os causou.
 
-| Comando                 | O que faz                             |
-| ----------------------- | ------------------------------------- |
-| `pnpm check`            | Estilo, tipos e testes rápidos        |
-| `pnpm test:integration` | A API de verdade contra o PostgreSQL  |
-| `pnpm test:e2e`         | O site inteiro em um navegador (Edge) |
-| `pnpm format`           | Arruma o estilo do código             |
-| `pnpm infra:down`       | Desliga o banco e o e-mail locais     |
+| Comando                 | O que faz                              |
+| ----------------------- | -------------------------------------- |
+| `pnpm check`            | Estilo, tipos e testes rápidos         |
+| `pnpm test:integration` | A API de verdade contra o PostgreSQL   |
+| `pnpm test:e2e`         | O site inteiro em um navegador (Edge)  |
+| `pnpm format`           | Arruma o estilo do código              |
+| `pnpm infra:down`       | Desliga o banco e o e-mail locais      |
+| `pnpm clean:all`        | Libera o disco e guarda os lançamentos |
+
+O `pnpm clean:all` apaga o que dá para baixar ou montar de novo: dependências, builds, caches e o que
+a Hestia deixa no Docker. O banco fica. Feche antes o editor e o `pnpm dev`; para voltar, rode
+`pnpm install` e `pnpm dev`.
 
 ## Participe
 
