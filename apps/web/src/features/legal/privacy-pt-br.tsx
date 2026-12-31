@@ -2,7 +2,7 @@ export function PrivacyInPortuguese() {
   return (
     <>
       <h1>Privacidade</h1>
-      <p>O que a Hestia guarda, por que guarda e o que você pode fazer com isso.</p>
+      <p>O que a Juno guarda, por que guarda e o que você pode fazer com isso.</p>
       <h2>O que guardamos</h2>
       <ul>
         <li>Seu nome e e-mail, para criar a conta e falar com você.</li>

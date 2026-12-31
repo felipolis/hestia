@@ -1,4 +1,4 @@
-import type { CreateEntryInput } from '@hestia/contracts';
+import type { CreateEntryInput } from '@juno/contracts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { planInstallments, planRecurring } from './series-plan.js';
 

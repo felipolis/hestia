@@ -1,4 +1,4 @@
-import type { ErrorCode } from '@hestia/contracts';
+import type { ErrorCode } from '@juno/contracts';
 import {
   type ArgumentsHost,
   Catch,

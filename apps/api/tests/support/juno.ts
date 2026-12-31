@@ -1,23 +1,23 @@
 import { execFileSync } from 'node:child_process';
-import type { ErrorCode, Locale, SignInResult, Ticket } from '@hestia/contracts';
+import type { ErrorCode, Locale, SignInResult, Ticket } from '@juno/contracts';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import pg from 'pg';
 import type { EmailMessage } from '../../dist/emails/messages.js';
 import { Secrets } from '../../dist/security/secrets.js';
 
 const SITE = 'http://localhost:4900';
-const url = (role: string) => `postgres://${role}:local@127.0.0.1:4932/hestia_test`;
+const url = (role: string) => `postgres://${role}:local@127.0.0.1:4932/juno_test`;
 export const PASSWORD = 'café com pão na varanda';
 
 Object.assign(process.env, {
   NODE_ENV: 'test',
   SITE_URL: SITE,
-  OWNER_DATABASE_URL: url('hestia_owner'),
-  APP_DATABASE_URL: url('hestia_app'),
-  WORKER_DATABASE_URL: url('hestia_worker'),
+  OWNER_DATABASE_URL: url('juno_owner'),
+  APP_DATABASE_URL: url('juno_app'),
+  WORKER_DATABASE_URL: url('juno_worker'),
   MASTER_SECRET: Buffer.alloc(32, 7).toString('base64'),
   SMTP_URL: 'smtp://127.0.0.1:4926',
-  MAIL_FROM: 'Hestia <oi@hestia.local>',
+  MAIL_FROM: 'Juno <oi@juno.local>',
 });
 
 export interface Answer<Body> {
@@ -26,22 +26,22 @@ export interface Answer<Body> {
 }
 
 /** The real API on a database of its own, asked over HTTP the way the site asks. */
-export class Hestia {
+export class Juno {
   private constructor(
     private readonly app: NestExpressApplication,
     readonly owner: pg.Client,
     private readonly address: string,
   ) {}
 
-  static async start(): Promise<Hestia> {
+  static async start(): Promise<Juno> {
     execFileSync(process.execPath, ['dist/database/migrate.js'], { stdio: 'pipe' });
-    const owner = new pg.Client(url('hestia_owner'));
+    const owner = new pg.Client(url('juno_owner'));
     await owner.connect();
     await owner.query('TRUNCATE users, homes, tickets, rate_limits CASCADE; DELETE FROM jobs.job');
     const { createApp } = await import('../../dist/create-app.js');
     const app = await createApp();
     await app.listen(0, '127.0.0.1');
-    return new Hestia(app, owner, await app.getUrl());
+    return new Juno(app, owner, await app.getUrl());
   }
 
   async stop(): Promise<void> {

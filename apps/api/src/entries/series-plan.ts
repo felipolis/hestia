@@ -1,4 +1,4 @@
-import { type CreateEntryInput, FORECAST_MONTHS, type SeriesKind } from '@hestia/contracts';
+import { type CreateEntryInput, FORECAST_MONTHS, type SeriesKind } from '@juno/contracts';
 import {
   addMonths,
   type Cents,
@@ -8,7 +8,7 @@ import {
   monthsBetween,
   splitCents,
   today,
-} from '@hestia/money';
+} from '@juno/money';
 
 /** The last month recurring entries are written up to. */
 export function forecastEnd(): Month {

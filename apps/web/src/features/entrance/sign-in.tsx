@@ -6,7 +6,7 @@ import {
   type SignInSecondStepInput,
   signInSchema,
   signInSecondStepSchema,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';

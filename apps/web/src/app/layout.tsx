@@ -1,7 +1,7 @@
 import './globals.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Gabarito } from 'next/font/google';
+import { Figtree, Fredoka } from 'next/font/google';
 import { cookies } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -12,23 +12,23 @@ import { readTheme, THEME_COOKIE } from '@/lib/theme';
 // The stylesheet above already does this work, without a script writing styles on the page.
 config.autoAddCss = false;
 
-const gabarito = Gabarito({ subsets: ['latin'], variable: '--font-gabarito' });
+const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka' });
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('site');
   return {
     metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:4900'),
-    title: { default: t('title'), template: '%s | Hestia' },
+    title: { default: t('title'), template: '%s | Juno' },
     description: t('description'),
-    applicationName: 'Hestia',
+    applicationName: 'Juno',
   };
 }
 export const viewport: Viewport = {
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8edf2' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a0a1e' },
+    { media: '(prefers-color-scheme: light)', color: '#eef6fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a1829' },
   ],
 };
 
@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang={locale}
-      className={`${gabarito.variable} ${figtree.variable}`}
+      className={`${fredoka.variable} ${figtree.variable}`}
       {...(theme !== 'system' && { 'data-theme': theme })}
     >
       <body>

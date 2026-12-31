@@ -224,10 +224,10 @@ importers:
 
   apps/api:
     dependencies:
-      '@hestia/contracts':
+      '@juno/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@hestia/money':
+      '@juno/money':
         specifier: workspace:*
         version: link:../../packages/money
       '@nestjs/common':
@@ -282,7 +282,7 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3(zod@4.6.7)
     devDependencies:
-      '@hestia/tsconfig':
+      '@juno/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
       '@types/cookie-parser':
@@ -318,10 +318,10 @@ importers:
       '@fortawesome/react-fontawesome':
         specifier: ^3.5.0
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
-      '@hestia/contracts':
+      '@juno/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@hestia/money':
+      '@juno/money':
         specifier: workspace:*
         version: link:../../packages/money
       '@simplewebauthn/browser':
@@ -361,7 +361,7 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@hestia/tsconfig':
+      '@juno/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
       '@playwright/test':
@@ -394,14 +394,14 @@ importers:
 
   packages/contracts:
     dependencies:
-      '@hestia/money':
+      '@juno/money':
         specifier: workspace:*
         version: link:../money
       zod:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@hestia/tsconfig':
+      '@juno/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@types/node':
@@ -413,7 +413,7 @@ importers:
 
   packages/money:
     devDependencies:
-      '@hestia/tsconfig':
+      '@juno/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       '@types/node':

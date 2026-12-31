@@ -16,8 +16,8 @@ import {
   setPaidSchema,
   type UpdateEntryInput,
   updateEntrySchema,
-} from '@hestia/contracts';
-import type { MonthBalance } from '@hestia/money';
+} from '@juno/contracts';
+import type { MonthBalance } from '@juno/money';
 import {
   Body,
   Controller,

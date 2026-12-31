@@ -1,7 +1,7 @@
 'use client';
 
 import { faCircleStop } from '@fortawesome/free-solid-svg-icons';
-import type { Category, Series } from '@hestia/contracts';
+import type { Category, Series } from '@juno/contracts';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
@@ -138,7 +138,7 @@ function InstallmentProgress({ series }: { series: Series }) {
     <>
       <span className="my-1.5 block h-2 overflow-hidden rounded-full bg-sunken">
         <span
-          className="block h-full rounded-full bg-ember"
+          className="block h-full rounded-full bg-pond"
           style={{ width: `${(done / count) * 100}%` }}
         />
       </span>
@@ -160,8 +160,8 @@ function Panel({
   return (
     <section aria-label={title} className="overflow-hidden rounded-card bg-surface">
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 px-5 pt-5 pb-3">
-        <h2 className="font-bold text-2xl">{title}</h2>
-        <p className="font-bold font-display text-lg">{figure}</p>
+        <h2 className="font-semibold text-2xl">{title}</h2>
+        <p className="font-semibold font-display text-lg">{figure}</p>
       </header>
       <ul className="divide-y-2 divide-sunken">{children}</ul>
     </section>
@@ -216,7 +216,7 @@ function SeriesRow({
         </p>
         <div className="text-sm text-soft">{children}</div>
       </div>
-      <p className="font-bold font-display text-lg">{format.money(series.amount)}</p>
+      <p className="font-semibold font-display text-lg">{format.money(series.amount)}</p>
       <IconButton
         icon={faCircleStop}
         label={t('repeats.end', { name: series.description })}

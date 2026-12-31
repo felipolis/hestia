@@ -1,6 +1,6 @@
 'use client';
 
-import type { Month, MonthBalance } from '@hestia/money';
+import type { Month, MonthBalance } from '@juno/money';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import Link from 'next/link';
@@ -114,8 +114,8 @@ function MonthTable({ balances }: { balances: MonthBalance[] }) {
               <td className="px-2 py-3 sm:px-4">{format.money(result)}</td>
               <td
                 className={clsx(
-                  'px-2 py-3 sm:px-4 font-bold font-display sm:text-lg',
-                  expectedBalance < 0 && 'text-ember-ink',
+                  'px-2 py-3 sm:px-4 font-semibold font-display sm:text-lg',
+                  expectedBalance < 0 && 'text-alarm-ink',
                 )}
               >
                 {format.money(expectedBalance)}

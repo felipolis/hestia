@@ -1,6 +1,6 @@
 'use client';
 
-import { CURRENCIES, type Currency, type HomeSetup } from '@hestia/contracts';
+import { CURRENCIES, type Currency, type HomeSetup } from '@juno/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
 import { Segmented } from '@/design/choices';

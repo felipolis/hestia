@@ -1,4 +1,4 @@
-import { addMonths, monthOf, today } from '@hestia/money';
+import { addMonths, monthOf, today } from '@juno/money';
 import { ForecastScreen } from '@/features/forecast/forecast-screen';
 import { titled } from '@/i18n/titled';
 import { Preload } from '@/lib/preload';

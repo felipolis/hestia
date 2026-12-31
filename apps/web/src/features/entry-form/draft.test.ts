@@ -1,5 +1,5 @@
-import type { PaymentMethod } from '@hestia/contracts';
-import { addMonths, billMonth, monthOf, today } from '@hestia/money';
+import type { PaymentMethod } from '@juno/contracts';
+import { addMonths, billMonth, monthOf, today } from '@juno/money';
 import { describe, expect, it } from 'vitest';
 import { type Draft, decideMonth, startDraft } from './draft';
 

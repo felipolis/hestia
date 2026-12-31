@@ -6,11 +6,11 @@ import type {
   HomeSetup,
   PaymentMethod,
   PaymentMethodInput,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import pg from 'pg';
-import type { HestiaTransaction } from '../database/database.js';
+import type { JunoTransaction } from '../database/database.js';
 import { HomeDatabase, type HomeMember } from '../database/home-database.js';
 import { Refusal } from '../security/refusal.js';
 
@@ -198,7 +198,7 @@ export class SetupService {
 
   private async save(
     userId: string,
-    work: (transaction: HestiaTransaction) => Promise<{ id: string } | undefined>,
+    work: (transaction: JunoTransaction) => Promise<{ id: string } | undefined>,
   ): Promise<{ id: string }> {
     try {
       const saved = await this.homes.run(userId, work);
@@ -213,7 +213,7 @@ export class SetupService {
   }
 
   private async checkRoom(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     table: 'categories' | 'payment_methods',
     homeId: string,
   ): Promise<void> {

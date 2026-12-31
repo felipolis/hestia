@@ -47,10 +47,10 @@ export function carryBalances(
 }
 
 /**
- * How strong the fire of the month burns, from 0 to 1: the share of what the person has this
+ * How high the water in the pond is, from 0 to 1: the share of what the person has this
  * month (what was carried over plus what comes in) that is still theirs at the end.
  */
-export function fireStrength({ expectedBalance, expense }: MonthBalance): number {
+export function waterLevel({ expectedBalance, expense }: MonthBalance): number {
   const available = expectedBalance + expense;
   if (expectedBalance <= 0 || available <= 0) return 0;
   return Math.min(1, expectedBalance / available);

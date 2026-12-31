@@ -1,4 +1,4 @@
-import type { Entry } from '@hestia/contracts';
+import type { Entry } from '@juno/contracts';
 import { describe, expect, it } from 'vitest';
 import { groupEntries } from './groups';
 

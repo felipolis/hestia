@@ -1,6 +1,6 @@
 'use client';
 
-import { emailCodeSchema, PASSWORD_MIN, signUpSchema, type Ticket } from '@hestia/contracts';
+import { emailCodeSchema, PASSWORD_MIN, signUpSchema, type Ticket } from '@juno/contracts';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';

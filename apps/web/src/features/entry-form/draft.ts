@@ -7,8 +7,8 @@ import {
   type PaymentMethod,
   type RepeatInput,
   type UpdateEntryInput,
-} from '@hestia/contracts';
-import { addMonths, billMonth, type Cents, type Month, monthOf, today } from '@hestia/money';
+} from '@juno/contracts';
+import { addMonths, billMonth, type Cents, type Month, monthOf, today } from '@juno/money';
 
 type RepeatKind = RepeatInput['kind'];
 

@@ -3,20 +3,20 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Label, Slider, SliderThumb, SliderTrack } from 'react-aria-components';
-import { readFire } from '@/features/month/fire';
-import { HeatWaves } from '@/features/month/hearth';
+import { Pond } from '@/features/month/pond';
+import { readPond } from '@/features/month/pond-state';
 import { useFormat } from '@/i18n/use-format';
 
 const INCOME = 500_000;
 const STEP = 10_000;
 
-/** The visitor spends, and the fire answers. */
-export function FireDemo() {
+/** The visitor spends, and the pond answers. */
+export function PondDemo() {
   const t = useTranslations();
   const format = useFormat();
   const [expense, setExpense] = useState(290_000);
   const left = INCOME - expense;
-  const fire = readFire({
+  const pond = readPond({
     month: '2026-12',
     income: INCOME,
     expense,
@@ -27,11 +27,11 @@ export function FireDemo() {
     currentBalance: INCOME,
   });
   return (
-    <div className="overflow-hidden rounded-[2rem] bg-night text-moonlight">
-      <HeatWaves fire={fire} className="mx-auto mt-8 h-64 w-full max-w-md sm:h-80" />
-      <div className="bg-plum p-6 sm:p-8">
+    <div className="overflow-hidden rounded-[2rem] bg-surface">
+      <Pond state={pond} className="h-72 sm:h-88" />
+      <div className="p-6 sm:p-8">
         <p className="mb-5 min-h-14 font-display font-semibold text-xl" aria-live="polite">
-          {t(`fire.${fire.message}`)}
+          {t(`pond.${pond.message}`)}
         </p>
         <Slider
           value={expense}
@@ -48,7 +48,7 @@ export function FireDemo() {
                 expense: format.money(expense),
               })}
             </Label>
-            <span className="font-bold font-display text-2xl">
+            <span className="font-semibold font-display text-2xl">
               {t(left >= 0 ? 'landing.left' : 'landing.short', {
                 amount: format.money(Math.abs(left)),
               })}
@@ -57,12 +57,12 @@ export function FireDemo() {
           <SliderTrack className="relative h-12 w-full cursor-pointer">
             {({ state }) => (
               <>
-                <span className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 rounded-full bg-night" />
+                <span className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 rounded-full bg-sunken" />
                 <span
-                  className="absolute left-0 top-1/2 h-3 -translate-y-1/2 rounded-full bg-ember"
+                  className="absolute left-0 top-1/2 h-3 -translate-y-1/2 rounded-full bg-pond"
                   style={{ width: `${state.getThumbPercent(0) * 100}%` }}
                 />
-                <SliderThumb className="focus-ring top-1/2 h-11 w-10 rounded-arch border-4 border-plum bg-honey data-[dragging]:bg-butter" />
+                <SliderThumb className="focus-ring top-1/2 h-12 w-10 rounded-egg border-4 border-surface bg-honey shadow-float data-[dragging]:bg-beak" />
               </>
             )}
           </SliderTrack>

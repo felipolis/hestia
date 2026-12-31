@@ -1,5 +1,5 @@
 import 'server-only';
-import type { Me } from '@hestia/contracts';
+import type { Me } from '@juno/contracts';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
@@ -8,7 +8,7 @@ import { Problem } from './problem';
 
 const API_URL = process.env.API_URL ?? 'http://127.0.0.1:4901';
 /** The API gives it the prefix when the site has HTTPS. */
-const SESSION_COOKIES = ['hestia-session', '__Host-hestia-session'];
+const SESSION_COOKIES = ['juno-session', '__Host-juno-session'];
 
 /** Asks the API on behalf of the person opening the page. */
 export async function askFor<Answer>(path: string): Promise<Answer> {

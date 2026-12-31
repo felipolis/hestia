@@ -1,6 +1,6 @@
-import type { Direction, ImportInput, ImportResult } from '@hestia/contracts';
+import type { Direction, ImportInput, ImportResult } from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
-import type { HestiaTransaction } from '../database/database.js';
+import type { JunoTransaction } from '../database/database.js';
 import { HomeDatabase, type HomeMember } from '../database/home-database.js';
 import { Refusal } from '../security/refusal.js';
 import { forecastEnd } from './series-plan.js';
@@ -69,7 +69,7 @@ export class ImportService {
   }
 
   private async matchCategories(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     homeId: string,
     { entries }: ImportInput,
   ): Promise<Map<string, string>> {
@@ -107,7 +107,7 @@ export class ImportService {
   }
 
   private async matchPaymentMethods(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     homeId: string,
     { entries }: ImportInput,
   ): Promise<Map<string, string>> {

@@ -1,6 +1,6 @@
 'use client';
 
-import type { Cents } from '@hestia/money';
+import type { Cents } from '@juno/money';
 import { useFormat } from '@/i18n/use-format';
 
 /** An amount with its cents in a smaller size: the eye goes to what matters. */

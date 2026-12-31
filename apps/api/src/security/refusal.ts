@@ -1,4 +1,4 @@
-import type { ErrorBody, ErrorCode, FieldProblem } from '@hestia/contracts';
+import type { ErrorBody, ErrorCode, FieldProblem } from '@juno/contracts';
 import { HttpException, HttpStatus } from '@nestjs/common';
 
 const STATUS: Record<ErrorCode, HttpStatus> = {

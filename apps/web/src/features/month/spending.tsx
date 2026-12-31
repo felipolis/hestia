@@ -1,7 +1,7 @@
 'use client';
 
-import type { Entry } from '@hestia/contracts';
-import type { Cents } from '@hestia/money';
+import type { Entry } from '@juno/contracts';
+import type { Cents } from '@juno/money';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Segmented } from '@/design/choices';
@@ -36,7 +36,7 @@ export function Spending({
   };
   return (
     <section aria-label={t('whereItWent')} className="rounded-card bg-surface p-5">
-      <h2 className="mb-3 font-bold text-2xl">{t('whereItWent')}</h2>
+      <h2 className="mb-3 font-semibold text-2xl">{t('whereItWent')}</h2>
       <Segmented
         label={t('seeBy')}
         hideLabel
@@ -61,11 +61,11 @@ export function Spending({
             <div className="min-w-0">
               <p className="flex items-baseline justify-between gap-3">
                 <span className="truncate font-semibold">{nameOf(group)}</span>
-                <span className="font-bold font-display">{format.money(amount)}</span>
+                <span className="font-semibold font-display">{format.money(amount)}</span>
               </p>
               <span className="mt-1 mb-0.5 block h-2.5 rounded-r-full bg-sunken">
                 <span
-                  className="block h-full min-w-1 rounded-r-[4px] bg-ember transition-[width] duration-500"
+                  className="block h-full min-w-1 rounded-r-[4px] bg-pond transition-[width] duration-500"
                   style={{ width: `${(amount / largest) * 100}%` }}
                 />
               </span>

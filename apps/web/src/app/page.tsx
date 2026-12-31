@@ -9,11 +9,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { Logo, Mascot } from '@/design/brand';
+import { Logo, Mascot, MascotEgg } from '@/design/brand';
 import { buttonClass } from '@/design/button-class';
 import { CreditCard } from '@/features/cards/credit-card';
-import { FireDemo } from '@/features/landing/fire-demo';
 import { MonthDemo } from '@/features/landing/month-demo';
+import { PondDemo } from '@/features/landing/pond-demo';
 import { LanguageSwitch } from '@/features/shell/language-switch';
 import { hasSession } from '@/lib/server-api';
 
@@ -38,7 +38,7 @@ function Section({
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-24">
       <div className={isReversed ? 'lg:order-2' : undefined}>
-        <h2 className="font-extrabold text-4xl tracking-tight sm:text-6xl">{title}</h2>
+        <h2 className="font-semibold text-4xl tracking-tight sm:text-6xl">{title}</h2>
         <p className="mt-5 max-w-lg text-lg text-soft sm:text-xl">{text}</p>
       </div>
       <div className="min-w-0">{children}</div>
@@ -52,17 +52,14 @@ export default async function LandingPage() {
   const navigation = await getTranslations('navigation');
   return (
     <>
-      <header className="bg-night text-moonlight">
+      <header className="bg-day text-coal">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <Logo className="text-2xl sm:text-3xl" />
           <div className="flex items-center gap-1 sm:gap-3">
-            <LanguageSwitch
-              isSignedIn={await hasSession()}
-              className="text-dusk hover:text-moonlight"
-            />
+            <LanguageSwitch isSignedIn={await hasSession()} className="hover:bg-white/50" />
             <Link
               href="/sign-in"
-              className="focus-ring grid min-h-11 place-items-center whitespace-nowrap rounded-full bg-plum px-5 font-display font-semibold transition-colors hover:bg-[#5e2a65]"
+              className="focus-ring grid min-h-11 place-items-center whitespace-nowrap rounded-full bg-white px-5 font-display font-semibold transition-colors hover:bg-foam"
             >
               {t('enter')}
             </Link>
@@ -70,29 +67,29 @@ export default async function LandingPage() {
         </div>
       </header>
       <main>
-        <section className="overflow-hidden bg-night text-moonlight">
-          <div className="mx-auto max-w-4xl px-5 pt-10 text-center sm:pt-16">
-            <h1 className="font-extrabold text-[clamp(3rem,1.5rem+7vw,6.5rem)] leading-[0.95] tracking-tight">
+        <section className="overflow-hidden bg-day text-coal">
+          <div className="relative z-10 mx-auto max-w-4xl px-5 pt-10 text-center sm:pt-16">
+            <h1 className="font-semibold text-[clamp(3rem,1.5rem+7vw,6.5rem)] leading-[0.95] tracking-tight">
               {t('title')}
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-dusk text-lg sm:text-xl">{t('text')}</p>
+            <p className="mx-auto mt-6 max-w-xl text-lg sm:text-xl">{t('text')}</p>
             <Link href="/sign-up" className={`${buttonClass('primary', 'large')} mt-8`}>
               {t('start')}
             </Link>
           </div>
           <Image
-            src="/art/living-room.webp"
-            alt={t('roomAlt')}
-            width={1920}
-            height={1080}
+            src="/art/pond.webp"
+            alt={t('pondAlt')}
+            width={2400}
+            height={1350}
             priority
-            sizes="100vw"
-            className="mt-4 aspect-square w-full object-cover object-[50%_100%] sm:aspect-[16/8]"
+            sizes="(min-width: 640px) 100vw, 180vw"
+            className="-mt-10 aspect-square w-full object-cover object-[47%_100%] sm:mt-0 sm:aspect-[12/5]"
           />
         </section>
 
-        <Section title={t('fireTitle')} text={t('fireText')}>
-          <FireDemo />
+        <Section title={t('pondTitle')} text={t('pondText')}>
+          <PondDemo />
         </Section>
 
         <Section isReversed title={t('monthTitle')} text={t('monthText')}>
@@ -117,37 +114,38 @@ export default async function LandingPage() {
           </div>
         </Section>
 
-        <section className="bg-night text-moonlight">
-          <div className="mx-auto grid max-w-7xl items-end gap-x-14 px-5 pt-16 sm:px-8 lg:grid-cols-[1fr_auto] lg:pt-24">
+        <section className="bg-lake text-foam">
+          <div className="mx-auto grid max-w-7xl items-center gap-x-14 px-5 pt-16 sm:px-8 lg:grid-cols-[1fr_auto] lg:pt-24">
             <div className="pb-14 lg:pb-24">
-              <h2 className="font-extrabold text-4xl tracking-tight sm:text-6xl">
+              <h2 className="font-semibold text-4xl tracking-tight sm:text-6xl">
                 {t('doorTitle')}
               </h2>
               <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
                 {PROTECTIONS.map(({ icon, title, text }) => (
                   <li key={title} className="flex gap-4">
-                    <span className="grid h-13 w-12 shrink-0 place-items-center rounded-arch bg-plum pt-1 text-honey text-lg">
+                    <span className="grid h-15 w-12.5 shrink-0 place-items-center rounded-egg bg-lake-soft pt-1 text-honey text-lg">
                       <FontAwesomeIcon icon={icon} />
                     </span>
                     <div>
-                      <h3 className="font-bold text-xl">{t(title)}</h3>
-                      <p className="mt-1 text-dusk">{t(text)}</p>
+                      <h3 className="font-semibold text-xl">{t(title)}</h3>
+                      <p className="mt-1 text-mist">{t(text)}</p>
                     </div>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="mx-auto flex h-80 w-72 items-end justify-center rounded-t-full bg-iris lg:h-112 lg:w-96">
-              <Mascot mood="guarding" className="h-[76%] w-auto" />
-            </div>
+            <MascotEgg
+              mood="guarding"
+              color="bg-pond"
+              className="mx-auto mb-16 h-96 lg:mb-24 lg:h-120"
+            />
           </div>
         </section>
 
-        <section className="bg-butter text-coal">
+        <section className="bg-shell text-coal">
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-7 px-5 py-20 text-center lg:py-28">
-            <h2 className="font-extrabold text-4xl tracking-tight sm:text-6xl">
-              {t('sheetTitle')}
-            </h2>
+            <Mascot mood="nesting" className="h-52 w-auto sm:h-64" />
+            <h2 className="font-semibold text-4xl tracking-tight sm:text-6xl">{t('sheetTitle')}</h2>
             <p className="max-w-xl text-lg sm:text-xl">{t('sheetText')}</p>
             <Link href="/sign-up" className={buttonClass('primary', 'large')}>
               {t('signUp')}

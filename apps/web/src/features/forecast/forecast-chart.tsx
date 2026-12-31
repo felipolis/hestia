@@ -1,6 +1,6 @@
 'use client';
 
-import type { Cents, MonthBalance } from '@hestia/money';
+import type { Cents, MonthBalance } from '@juno/money';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -14,7 +14,7 @@ function niceStep(range: number): number {
   return ([1, 2, 5, 10].find((factor) => factor * power >= rough) ?? 10) * power;
 }
 
-/** A row of hearths, one a month: how tall each is tells what should be left at its end. */
+/** A row of columns of water, one a month: how high each is tells what should be left at its end. */
 export function ForecastChart({ balances }: { balances: MonthBalance[] }) {
   const t = useTranslations('forecast');
   const format = useFormat();
@@ -30,30 +30,30 @@ export function ForecastChart({ balances }: { balances: MonthBalance[] }) {
   const shown = balances[pointed] ?? balances[0];
   if (!shown) return null;
   return (
-    <figure className="overflow-hidden rounded-[2rem] bg-night p-5 text-moonlight sm:p-7">
+    <figure className="overflow-hidden rounded-[2rem] bg-surface p-5 sm:p-7">
       <figcaption
         aria-live="polite"
         className="mb-6 flex flex-wrap items-end justify-between gap-4"
       >
         <div>
-          <p className="text-dusk">{t('leftAtEnd', { month: format.month(shown.month) })}</p>
-          <p className="font-display font-extrabold text-4xl tracking-tight sm:text-5xl">
+          <p className="text-soft">{t('leftAtEnd', { month: format.month(shown.month) })}</p>
+          <p className="font-display font-semibold text-4xl tracking-tight sm:text-5xl">
             {format.money(shown.expectedBalance)}
           </p>
         </div>
         <dl className="flex gap-6 text-sm">
           <div>
-            <dt className="text-dusk">{t('income')}</dt>
-            <dd className="font-bold font-display text-lg">{format.money(shown.income)}</dd>
+            <dt className="text-soft">{t('income')}</dt>
+            <dd className="font-semibold font-display text-lg">{format.money(shown.income)}</dd>
           </div>
           <div>
-            <dt className="text-dusk">{t('expense')}</dt>
-            <dd className="font-bold font-display text-lg">{format.money(shown.expense)}</dd>
+            <dt className="text-soft">{t('expense')}</dt>
+            <dd className="font-semibold font-display text-lg">{format.money(shown.expense)}</dd>
           </div>
         </dl>
       </figcaption>
       <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
-        <div aria-hidden className="relative h-64 w-14 text-right text-dusk text-xs">
+        <div aria-hidden className="relative h-64 w-14 text-right text-soft text-xs">
           {ticks.map((tick) => (
             <span
               key={tick}
@@ -69,7 +69,7 @@ export function ForecastChart({ balances }: { balances: MonthBalance[] }) {
             <span
               key={tick}
               aria-hidden
-              className={clsx('absolute inset-x-0 h-px', tick === 0 ? 'bg-dusk' : 'bg-plum')}
+              className={clsx('absolute inset-x-0 h-px', tick === 0 ? 'bg-edge' : 'bg-sunken')}
               style={{ bottom: `${((tick - bottom) / range) * 100}%` }}
             />
           ))}
@@ -89,7 +89,7 @@ export function ForecastChart({ balances }: { balances: MonthBalance[] }) {
                       className={clsx(
                         'absolute inset-x-[14%] mx-auto block max-w-11 transition-colors',
                         isNegative ? 'rounded-b-[4px]' : 'rounded-t-full',
-                        index === pointed ? 'bg-honey' : isNegative ? 'bg-iris' : 'bg-ember',
+                        index === pointed ? 'bg-beak' : isNegative ? 'bg-alarm' : 'bg-pond',
                       )}
                       style={
                         isNegative
@@ -106,10 +106,10 @@ export function ForecastChart({ balances }: { balances: MonthBalance[] }) {
         <span />
         <ul
           aria-hidden
-          className="mt-2 grid auto-cols-fr grid-flow-col text-center text-dusk text-xs"
+          className="mt-2 grid auto-cols-fr grid-flow-col text-center text-soft text-xs"
         >
           {balances.map(({ month }, index) => (
-            <li key={month} className={clsx(index === pointed && 'font-bold text-moonlight')}>
+            <li key={month} className={clsx(index === pointed && 'font-semibold text-ink')}>
               <span className="sm:hidden">{format.shortMonth(month).charAt(0).toUpperCase()}</span>
               <span className="max-sm:hidden">{format.shortMonth(month)}</span>
               {/* Near the end of a year only January says it: two years side by side would not fit. */}

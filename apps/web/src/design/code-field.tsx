@@ -39,12 +39,12 @@ export function CodeField({
             <span
               key={position}
               className={clsx(
-                'grid aspect-[4/5] max-h-18 w-full place-items-center rounded-arch border-2 bg-surface pt-1',
-                'font-bold font-display text-2xl',
+                'grid aspect-[4/5] max-h-18 w-full place-items-center rounded-egg border-2 bg-surface pt-1.5',
+                'font-semibold font-display text-2xl',
                 position === Math.min(value.length, 5)
                   ? 'border-line group-focus-within:border-iris'
                   : 'border-line',
-                value[position] && 'border-transparent bg-butter text-coal',
+                value[position] && 'border-transparent bg-shell text-coal',
               )}
             >
               {value[position]}
@@ -52,7 +52,7 @@ export function CodeField({
           ))}
         </div>
       </div>
-      <FieldError className="font-medium text-ember-ink text-sm" />
+      <FieldError className="font-medium text-alarm-ink text-sm" />
     </TextField>
   );
 }

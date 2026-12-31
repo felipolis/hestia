@@ -1,7 +1,7 @@
 'use client';
 
 import { faBoxArchive, faBoxOpen, faPlus } from '@fortawesome/free-solid-svg-icons';
-import type { Category, Direction } from '@hestia/contracts';
+import type { Category, Direction } from '@juno/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';

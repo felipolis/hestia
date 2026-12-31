@@ -1,6 +1,6 @@
 'use client';
 
-import type { Locale } from '@hestia/contracts';
+import type { Locale } from '@juno/contracts';
 import type { ReactNode } from 'react';
 import { I18nProvider } from 'react-aria-components';
 

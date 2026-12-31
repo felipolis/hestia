@@ -7,7 +7,7 @@ import {
   type Entry,
   type EntryScope,
   updateEntrySchema,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';
 import { Form } from 'react-aria-components';

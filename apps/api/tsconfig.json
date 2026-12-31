@@ -1,5 +1,5 @@
 {
-  "extends": "@hestia/tsconfig/node.json",
+  "extends": "@juno/tsconfig/node.json",
   "compilerOptions": { "rewriteRelativeImportExtensions": true },
   "include": ["src"],
   "exclude": ["src/**/*.test.ts"]

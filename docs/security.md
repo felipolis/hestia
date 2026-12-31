@@ -48,5 +48,5 @@ theme and the language are the only ones a script can read: they hold nothing bu
 
 ## Found a flaw?
 
-Please [tell us in private](https://github.com/felipolis/hestia/security/advisories/new) before
+Please [tell us in private](https://github.com/felipolis/juno/security/advisories/new) before
 publishing it.

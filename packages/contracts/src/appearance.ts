@@ -20,7 +20,18 @@ export const CATEGORY_ICONS = [
 
 /** The colors a person may give to categories and payment methods, by name. */
 export const COLORS = [
-  ...(['ember', 'honey', 'moss', 'teal', 'sky', 'iris', 'grape', 'rose', 'clay', 'slate'] as const),
+  ...([
+    'tangerine',
+    'honey',
+    'moss',
+    'teal',
+    'sky',
+    'iris',
+    'grape',
+    'rose',
+    'clay',
+    'slate',
+  ] as const),
 ] as const;
 
 export const categoryIconSchema = z.enum(CATEGORY_ICONS);

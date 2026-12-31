@@ -1,5 +1,5 @@
-import type { Entry, MonthView } from '@hestia/contracts';
-import type { Month, MonthBalance } from '@hestia/money';
+import type { Entry, MonthView } from '@juno/contracts';
+import type { Month, MonthBalance } from '@juno/money';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/design/toast';
 import { api } from '@/lib/api';

@@ -1,5 +1,5 @@
 import { expect, type FileChooser, type Page, test } from '@playwright/test';
-import { newEmail, signUp, watchProblems } from './support/hestia';
+import { newEmail, signUp, watchProblems } from './support/juno';
 import { spreadsheet } from './support/spreadsheet';
 
 const month = (light: number, total: number) => ({

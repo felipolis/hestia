@@ -1,7 +1,7 @@
 'use client';
 
-import type { Entry, PaymentMethod } from '@hestia/contracts';
-import type { Month } from '@hestia/money';
+import type { Entry, PaymentMethod } from '@juno/contracts';
+import type { Month } from '@juno/money';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Segmented } from '@/design/choices';
@@ -41,7 +41,7 @@ export function BillDialog({
         onChange={setMonth}
       />
       <div className="mt-4 overflow-hidden rounded-card bg-surface">
-        <p className="flex items-baseline justify-between gap-3 px-4 pt-4 pb-2 font-bold font-display">
+        <p className="flex items-baseline justify-between gap-3 px-4 pt-4 pb-2 font-semibold font-display">
           <span className="text-lg">{t('total')}</span>
           <span className="text-2xl">{format.money(sum(entries))}</span>
         </p>

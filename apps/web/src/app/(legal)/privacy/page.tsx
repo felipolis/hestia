@@ -1,4 +1,4 @@
-import type { Locale } from '@hestia/contracts';
+import type { Locale } from '@juno/contracts';
 import { useLocale } from 'next-intl';
 import { PrivacyInEnglish } from '@/features/legal/privacy-en';
 import { PrivacyInPortuguese } from '@/features/legal/privacy-pt-br';

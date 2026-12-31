@@ -1,4 +1,4 @@
-import type { Locale } from '@hestia/contracts';
+import type { Locale } from '@juno/contracts';
 import { en } from './letters/en.js';
 import type { Letter, Letters } from './letters/letters.js';
 import { ptBR } from './letters/pt-br.js';
@@ -62,11 +62,11 @@ export function renderEmail(
   const { subject, title, body } = toLetter(message, letters);
   const code = message.kind === 'code' && message.code;
   const codeBlock = code
-    ? `<p style="margin:24px 0;padding:18px;border-radius:16px;background:#fff0b8;color:#2e0f33;font-size:34px;font-weight:800;letter-spacing:8px;text-align:center">${code}</p><p style="margin:0;font-size:14px;color:#7a5f7d">${letters.codeLasts} ${letters.codeIsSecret}</p>`
+    ? `<p style="margin:24px 0;padding:18px;border-radius:16px;background:#fff1c2;color:#10294a;font-size:34px;font-weight:800;letter-spacing:8px;text-align:center">${code}</p><p style="margin:0;font-size:14px;color:#4a6583">${letters.codeLasts} ${letters.codeIsSecret}</p>`
     : '';
   return {
     subject,
-    text: [title, body, ...(code ? [code, letters.codeLasts] : []), 'Hestia'].join('\n\n'),
-    html: `<!doctype html><html lang="${locale}"><body style="margin:0;padding:32px 16px;background:#f7e9f0;font-family:Figtree,'Segoe UI',Helvetica,Arial,sans-serif;color:#2e0f33"><div style="max-width:440px;margin:0 auto;padding:40px 32px;background:#ffffff;border-radius:200px 200px 28px 28px"><p style="margin:24px 0 20px;text-align:center;font-weight:800;font-size:20px;color:#d8391a">hestia</p><h1 style="margin:0 0 12px;font-size:26px;line-height:1.15;text-align:center">${escapeHtml(title)}</h1><p style="margin:0;font-size:16px;line-height:1.5">${escapeHtml(body)}</p>${codeBlock}</div></body></html>`,
+    text: [title, body, ...(code ? [code, letters.codeLasts] : []), 'Juno'].join('\n\n'),
+    html: `<!doctype html><html lang="${locale}"><body style="margin:0;padding:32px 16px;background:#b5e3ff;font-family:Figtree,'Segoe UI',Helvetica,Arial,sans-serif;color:#10294a"><div style="max-width:440px;margin:0 auto;padding:40px 32px;background:#ffffff;border-radius:28px"><p style="margin:0 0 20px;text-align:center;font-weight:800;font-size:20px;color:#1b6fc0">juno</p><h1 style="margin:0 0 12px;font-size:26px;line-height:1.15;text-align:center">${escapeHtml(title)}</h1><p style="margin:0;font-size:16px;line-height:1.5">${escapeHtml(body)}</p>${codeBlock}</div></body></html>`,
   };
 }

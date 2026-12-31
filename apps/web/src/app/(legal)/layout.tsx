@@ -16,7 +16,7 @@ export default async function LegalLayout({ children }: { children: ReactNode })
           className="-mr-3 text-soft hover:text-ink"
         />
       </header>
-      <main className="py-12 leading-relaxed [&_h1]:mb-3 [&_h1]:font-extrabold [&_h1]:text-5xl [&_h1]:tracking-tight [&_h2]:mt-10 [&_h2]:mb-2 [&_h2]:font-bold [&_h2]:text-2xl [&_li]:mb-1.5 [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5">
+      <main className="py-12 leading-relaxed [&_h1]:mb-3 [&_h1]:font-semibold [&_h1]:text-5xl [&_h1]:tracking-tight [&_h2]:mt-10 [&_h2]:mb-2 [&_h2]:font-semibold [&_h2]:text-2xl [&_li]:mb-1.5 [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5">
         {children}
       </main>
     </div>

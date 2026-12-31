@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ErrorBody } from '@hestia/contracts';
+import { ERROR_CODES, type ErrorBody } from '@juno/contracts';
 import { Problem } from './problem';
 
 export async function readAnswer<Answer>(response: Response): Promise<Answer> {

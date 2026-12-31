@@ -1,5 +1,5 @@
 {
-  "extends": "@hestia/tsconfig/node.json",
+  "extends": "@juno/tsconfig/node.json",
   "compilerOptions": { "noEmit": true, "rootDir": "..", "types": ["node"] },
   "include": ["."]
 }

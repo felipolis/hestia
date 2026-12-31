@@ -1,4 +1,4 @@
-import type { CategoryIcon, Color } from '@hestia/contracts';
+import type { CategoryIcon, Color } from '@juno/contracts';
 import clsx from 'clsx';
 import Image from 'next/image';
 

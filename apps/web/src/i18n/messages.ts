@@ -1,4 +1,4 @@
-import type { Locale } from '@hestia/contracts';
+import type { Locale } from '@juno/contracts';
 import { en } from './messages/en';
 import { ptBR } from './messages/pt-br';
 

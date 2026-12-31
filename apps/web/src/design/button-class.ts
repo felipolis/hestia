@@ -2,10 +2,10 @@ import clsx from 'clsx';
 
 const looks = {
   /** The one thing to do here. */
-  primary: 'bg-ember text-coal shadow-[0_3px_0_#c23a1c] data-[hovered]:bg-[#ff6849]',
+  primary: 'bg-beak text-coal shadow-[0_3px_0_#cf6509] data-[hovered]:bg-[#ffa54d]',
   secondary: 'bg-sunken text-ink data-[hovered]:bg-line',
   quiet: 'text-ink data-[hovered]:bg-sunken',
-  danger: 'bg-sunken text-ember-ink data-[hovered]:bg-line',
+  danger: 'bg-sunken text-alarm-ink data-[hovered]:bg-line',
 };
 const sizes = {
   small: 'min-h-10 rounded-xl px-3.5 text-sm',

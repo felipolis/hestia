@@ -1,4 +1,4 @@
-import type { Locale } from '@hestia/contracts';
+import type { Locale } from '@juno/contracts';
 import { useLocale } from 'next-intl';
 import { TermsInEnglish } from '@/features/legal/terms-en';
 import { TermsInPortuguese } from '@/features/legal/terms-pt-br';

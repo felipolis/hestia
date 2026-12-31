@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { toFieldProblems } from '@hestia/contracts';
+import { toFieldProblems } from '@juno/contracts';
 import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
@@ -48,7 +48,7 @@ export async function createApp(): Promise<NestExpressApplication> {
 
 /** The OpenAPI document, at /docs: what the future mobile apps will be built from. */
 function addDocs(app: NestExpressApplication): void {
-  const config = new DocumentBuilder().setTitle('Hestia').setOpenAPIVersion('3.1.0').build();
+  const config = new DocumentBuilder().setTitle('Juno').setOpenAPIVersion('3.1.0').build();
   const document = SwaggerModule.createDocument(app, config, {
     standardSchemaConverter: (schema, { schemaType }) =>
       createSchema(schema as ZodType, { io: schemaType, openapiVersion: '3.1.0' }),

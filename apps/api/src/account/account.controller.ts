@@ -19,7 +19,7 @@ import {
   type Ticket,
   updateLocaleSchema,
   updateProfileSchema,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import {
   Body,
   Controller,
@@ -88,7 +88,7 @@ export class AccountController {
   }
 
   @RecentlyConfirmed()
-  @Header('Content-Disposition', 'attachment; filename="hestia.json"')
+  @Header('Content-Disposition', 'attachment; filename="juno.json"')
   @Get('export')
   export(@CurrentSession() session: Session): Promise<Record<string, unknown>> {
     return this.account.export(session);

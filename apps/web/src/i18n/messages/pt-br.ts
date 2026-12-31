@@ -2,10 +2,10 @@ import type { Messages } from '../messages';
 
 export const ptBR: Messages = {
   site: {
-    title: 'Hestia: o seu dinheiro, mês a mês',
+    title: 'Juno: o seu dinheiro, mês a mês',
     tagline: 'O seu dinheiro, mês a mês',
     description:
-      'Organize cada mês em um só lugar: o que entra, o que sai, o que falta pagar e quanto ainda sobra para manter a casa quentinha.',
+      'Organize cada mês em um só lugar: o que entra, o que sai, o que falta pagar e quanto ainda sobra na lagoa.',
   },
   pages: {
     signIn: 'Entrar',
@@ -81,7 +81,7 @@ export const ptBR: Messages = {
     PASSKEY_REFUSED: 'Não foi possível confirmar essa passkey.',
     CONFIRM_IDENTITY: 'Confirme que é você para continuar.',
     TOO_MANY_ATTEMPTS: 'Muitas tentativas seguidas. Espere um pouco e tente de novo.',
-    FOREIGN_ORIGIN: 'Este pedido não veio do site da Hestia.',
+    FOREIGN_ORIGIN: 'Este pedido não veio do site da Juno.',
     NAME_TAKEN: 'Já existe um com esse nome.',
     IN_USE: 'Há lançamentos usando. Para tirar das opções, arquive.',
     LIMIT_REACHED: 'Você chegou ao limite desse item.',
@@ -122,7 +122,7 @@ export const ptBR: Messages = {
     nameTaken: 'Já existe um com esse nome.',
   },
   colors: {
-    ember: 'Brasa',
+    tangerine: 'Tangerina',
     honey: 'Mel',
     moss: 'Musgo',
     teal: 'Verde-azulado',
@@ -180,22 +180,22 @@ export const ptBR: Messages = {
   landing: {
     enter: 'Entrar',
     title: 'Quanto sobra este mês?',
-    text: 'A Hestia junta o que entra, o que sai e o que ainda falta pagar. Quanto mais sobra, mais forte o fogo da casa.',
-    start: 'Acender o meu',
-    roomAlt:
-      'Brasa, uma lareira sorridente, acena no meio de uma sala à noite, com um gato dormindo na poltrona',
-    fireTitle: 'O fogo conta a verdade',
-    fireText:
-      'Brasa é a lareira da casa. Olhou para ela, entendeu o mês: fogo alto, sobra bastante; só brasinha, melhor segurar. Arraste e veja.',
+    text: 'A Juno junta o que entra, o que sai e o que ainda falta pagar. Quanto mais sobra, mais cheia fica a lagoa.',
+    start: 'Encher minha lagoa',
+    pondAlt:
+      'Juno, uma gansa branca, acena no meio de uma lagoa, com três filhotes atrás e um ninho de ovos de ouro na margem',
+    pondTitle: 'A lagoa não mente',
+    pondText:
+      'A água é o seu dinheiro. Lagoa cheia, sobra bastante e a Juno nada tranquila; água rasa, melhor segurar. Secou? Ela grasna. Arraste e veja.',
     monthTitle: 'Cada conta no seu lugar',
     monthText:
-      'Contas que mudam, assinaturas, parcelas e avulsas em grupos separados. Lance uma vez e as próximas aparecem sozinhas. Pagou? Acenda.',
+      'Contas que mudam, assinaturas, parcelas e avulsas em grupos separados. Lance uma vez e as próximas aparecem sozinhas. Pagou? Vira ovo de ouro.',
     cardTitle: 'A compra cai na fatura certa',
     cardText:
-      'Cadastre seus cartões com o dia em que fecham e vencem. A Hestia sabe em qual mês cada compra vai pesar.',
-    doorTitle: 'A porta fica trancada',
+      'Cadastre seus cartões com o dia em que fecham e vencem. A Juno sabe em qual mês cada compra vai pesar.',
+    doorTitle: 'A Juno fica de guarda',
     noBankTitle: 'Sem ligação com o banco',
-    noBankText: 'Você nunca entrega a senha do banco. A Hestia só sabe o que você escreve.',
+    noBankText: 'Você nunca entrega a senha do banco. A Juno só sabe o que você escreve.',
     passkeyTitle: 'Entre com a digital',
     passkeyText:
       'Passkey, aplicativo autenticador e aviso por e-mail quando um aparelho novo entra.',
@@ -204,7 +204,7 @@ export const ptBR: Messages = {
     dataTitle: 'Seus dados são seus',
     dataText: 'Baixe tudo ou apague a conta quando quiser, com um botão.',
     sheetTitle: 'Traga até a sua planilha',
-    sheetText: 'Uma aba por mês? A Hestia lê o arquivo e monta tudo de uma vez.',
+    sheetText: 'Uma aba por mês? A Juno lê o arquivo e monta tudo de uma vez.',
     signUp: 'Criar minha conta',
     spending: 'De {income}, gastando {expense}',
     left: 'Sobram {amount}',
@@ -245,11 +245,11 @@ export const ptBR: Messages = {
     firstTime: 'Primeira vez aqui? <link>Criar conta</link>',
     newDevice: 'Este aparelho é novo. Mandamos um código para {email}.',
     oneMoreStep: 'Só mais um passo',
-    openAuthenticator: 'Abra seu aplicativo autenticador e digite o código da Hestia.',
+    openAuthenticator: 'Abra seu aplicativo autenticador e digite o código da Juno.',
     typeRecovery: 'Digite um dos códigos de recuperação que você guardou.',
     useApp: 'Usar o aplicativo',
     withoutApp: 'Estou sem o aplicativo',
-    signUpTitle: 'Vamos acender o fogo',
+    signUpTitle: 'Vamos encher a lagoa',
     signUpText: 'Sua conta fica pronta em um minuto.',
     yourName: 'Como podemos te chamar?',
     terms:
@@ -268,8 +268,8 @@ export const ptBR: Messages = {
   },
   welcome: {
     step: 'Passo {step, number} de {count, number}',
-    helloTitle: 'Oi, {name}! Eu sou o Brasa',
-    helloText: 'Eu cuido do fogo da casa. Para começar, quanto dinheiro você tem hoje?',
+    helloTitle: 'Oi, {name}! Eu sou a Juno',
+    helloText: 'Eu fico de olho no seu dinheiro. Para começar, quanto dinheiro você tem hoje?',
     allAccounts: 'Somando suas contas',
     allAccountsHint: 'Se estiver no vermelho, comece com -. Dá para acertar depois.',
     cardsTitle: 'Quais cartões você usa?',
@@ -277,19 +277,19 @@ export const ptBR: Messages = {
     addCard: 'Adicionar cartão',
     addAnotherCard: 'Adicionar outro cartão',
     readyTitle: 'Tudo pronto. Por onde começamos?',
-    readyText: 'Você pode trazer os meses que já tem ou começar com a casa vazia.',
+    readyText: 'Você pode trazer os meses que já tem ou começar do zero.',
     openMonth: 'Abrir meu mês',
     bringSheet: 'Trazer minha planilha',
   },
-  fire: {
+  pond: {
     pastEmpty: 'Não tenho nada guardado deste mês.',
     pastRed: 'Este mês fechou no vermelho.',
     pastBlack: 'Este mês fechou no azul.',
-    empty: 'Mês novinho. Lance a primeira conta e eu acendo.',
-    out: 'O fogo apagou: vai sair mais do que você tem.',
-    embers: 'Só umas brasinhas. Dá para segurar um pouco?',
-    low: 'Fogo baixo e constante. O mês fecha no azul.',
-    high: 'Que fogo bonito! Sobra bastante este mês.',
+    empty: 'Mês novinho. Lance a primeira conta e eu começo a olhar.',
+    dry: 'A lagoa secou: vai sair mais do que você tem.',
+    shallow: 'A água está rasinha. Dá para segurar um pouco?',
+    steady: 'Água calma. O mês fecha no azul.',
+    full: 'Que lagoa cheia! Sobra bastante este mês.',
   },
   month: {
     opening: 'Abrindo o mês',
@@ -550,7 +550,7 @@ export const ptBR: Messages = {
     usePassword: 'Usar a senha',
   },
   security: {
-    text: 'Aqui mora o seu dinheiro. Vale trancar bem a porta.',
+    text: 'Aqui mora o seu dinheiro. Eu fico de guarda, você cuida das chaves.',
     password: 'Senha',
     passwordDetail: 'Trocar a senha tira os outros aparelhos da conta.',
     changePassword: 'Trocar senha',

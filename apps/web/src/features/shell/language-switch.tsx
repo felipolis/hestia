@@ -2,7 +2,7 @@
 
 import { faGlobe } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { LOCALES } from '@hestia/contracts';
+import { LOCALES } from '@juno/contracts';
 import clsx from 'clsx';
 import { useLocale } from 'next-intl';
 import { LANGUAGE_NAMES, useChangeLocale } from '@/lib/use-change-locale';

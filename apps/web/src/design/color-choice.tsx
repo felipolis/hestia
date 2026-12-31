@@ -2,7 +2,7 @@
 
 import { faCheck } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { COLORS, type Color } from '@hestia/contracts';
+import { COLORS, type Color } from '@juno/contracts';
 import { useTranslations } from 'next-intl';
 import { Label, Radio, RadioGroup } from 'react-aria-components';
 import { labelClass } from './field';

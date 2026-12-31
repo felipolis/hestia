@@ -16,7 +16,7 @@ import {
   signInSecondStepSchema,
   signUpSchema,
   type Ticket,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { Body, Controller, HttpCode, HttpStatus, Post, Req, Res } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { Database } from '../database/database.js';

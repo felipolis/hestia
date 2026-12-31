@@ -1,5 +1,5 @@
 {
-  "name": "@hestia/money",
+  "name": "@juno/money",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "The rules of money: cents, months, installments, card bills and balances",
@@ -17,7 +17,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@hestia/tsconfig": "workspace:*",
+    "@juno/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

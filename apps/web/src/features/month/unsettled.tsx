@@ -1,6 +1,6 @@
 'use client';
 
-import type { MonthView } from '@hestia/contracts';
+import type { MonthView } from '@juno/contracts';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Notice } from '@/design/notice';

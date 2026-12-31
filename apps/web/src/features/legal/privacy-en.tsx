@@ -2,7 +2,7 @@ export function PrivacyInEnglish() {
   return (
     <>
       <h1>Privacy</h1>
-      <p>What Hestia keeps, why it keeps it and what you can do about it.</p>
+      <p>What Juno keeps, why it keeps it and what you can do about it.</p>
       <h2>What we keep</h2>
       <ul>
         <li>Your name and e-mail, to create the account and talk to you.</li>

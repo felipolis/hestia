@@ -1,5 +1,5 @@
-import type { Category, Entry, PaymentMethod } from '@hestia/contracts';
-import type { Cents } from '@hestia/money';
+import type { Category, Entry, PaymentMethod } from '@juno/contracts';
+import type { Cents } from '@juno/money';
 import type { Messages } from '@/i18n/messages';
 
 export const GROUPINGS = ['repeat', 'payment', 'category', 'status'] as const;

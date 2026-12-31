@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { newEmail, PASSWORD, readCode, toComeAlive, watchProblems } from './support/hestia';
+import { newEmail, PASSWORD, readCode, toComeAlive, watchProblems } from './support/juno';
 
 test.use({ locale: 'en-US' });
 
@@ -7,7 +7,7 @@ test('speaks the language and counts in the currency the person chooses', async 
   const problems = watchProblems(page);
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page).toHaveTitle('Hestia: your money, month by month');
+  await expect(page).toHaveTitle('Juno: your money, month by month');
 
   // A visitor changes it, and the choice stays for the next page.
   const portuguese = page.getByRole('button', { name: 'Português' });
@@ -29,7 +29,7 @@ test('speaks the language and counts in the currency the person chooses', async 
   await expect(page.getByText('Use at least 15 characters')).toBeVisible();
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Create account' }).click();
-  await page.getByLabel('Code').fill(await readCode(email, 'is your Hestia code'));
+  await page.getByLabel('Code').fill(await readCode(email, 'is your Juno code'));
 
   const next = page.getByRole('button', { name: 'Continue' });
   await toComeAlive(next);
@@ -46,7 +46,7 @@ test('speaks the language and counts in the currency the person chooses', async 
   await toComeAlive(page.getByRole('button', { name: 'Sign out', exact: true }));
   await page.getByText('Português', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ajustes', level: 1 })).toBeVisible();
-  await page.context().clearCookies({ name: 'hestia-locale' });
+  await page.context().clearCookies({ name: 'juno-locale' });
   await page.goto('/month');
   await expect(page.getByRole('region', { name: 'Saldo do mês' })).toContainText(/US\$\s1\.234,56/);
 

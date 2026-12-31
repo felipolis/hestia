@@ -1,4 +1,4 @@
-// Starts what Hestia runs on and leaves it ready: databases, roles and tables.
+// Starts what Juno runs on and leaves it ready: databases, roles and tables.
 // Every step may run again over what is already there.
 import { execFileSync, execSync } from 'node:child_process';
 
@@ -11,4 +11,4 @@ compose(
   ...['exec', '-T', 'postgres', 'psql', '--username=postgres', '--quiet'],
   ...['--set=ON_ERROR_STOP=1', '--file=/setup/create-databases.sql'],
 );
-execSync('pnpm --filter @hestia/api migrate', { stdio: 'inherit' });
+execSync('pnpm --filter @juno/api migrate', { stdio: 'inherit' });

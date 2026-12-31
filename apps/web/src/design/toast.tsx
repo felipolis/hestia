@@ -34,11 +34,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map(({ id, message, isProblem }) => (
           <p
             key={id}
-            className="flex animate-rise items-center gap-3 rounded-full bg-coal px-5 py-3 font-medium text-moonlight shadow-float"
+            className="flex animate-rise items-center gap-3 rounded-full bg-coal px-5 py-3 font-medium text-foam shadow-float"
           >
             <FontAwesomeIcon
               icon={isProblem ? faTriangleExclamation : faCheck}
-              className={isProblem ? 'text-ember' : 'text-honey'}
+              className={isProblem ? 'text-alarm' : 'text-honey'}
             />
             {message}
           </p>

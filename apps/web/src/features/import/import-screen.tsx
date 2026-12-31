@@ -1,14 +1,14 @@
 'use client';
 
 import { faFileArrowUp } from '@fortawesome/free-solid-svg-icons';
-import { FORECAST_MONTHS, type ImportResult } from '@hestia/contracts';
-import { addMonths, monthOf, today } from '@hestia/money';
+import { FORECAST_MONTHS, type ImportResult } from '@juno/contracts';
+import { addMonths, monthOf, today } from '@juno/money';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { FileTrigger } from 'react-aria-components';
-import { Mascot } from '@/design/brand';
+import { MascotEgg } from '@/design/brand';
 import { Button } from '@/design/button';
 import { Checkbox } from '@/design/choices';
 import { Notice } from '@/design/notice';
@@ -58,7 +58,7 @@ export function ImportScreen() {
         <div className="grid items-center gap-8 rounded-[2rem] bg-surface p-6 sm:p-9 md:grid-cols-[1fr_auto]">
           <div className="flex flex-col items-start gap-5">
             <p className="max-w-xl text-lg">{t('text')}</p>
-            <ol className="list-decimal space-y-1 pl-5 text-soft marker:font-bold marker:text-ink">
+            <ol className="list-decimal space-y-1 pl-5 text-soft marker:font-semibold marker:text-ink">
               <li>{t('download')}</li>
               <li>{t('choose')}</li>
               <li>{t('check')}</li>
@@ -76,7 +76,7 @@ export function ImportScreen() {
               </Button>
             </FileTrigger>
           </div>
-          <Mascot mood="searching" className="mx-auto h-56 w-auto" />
+          <MascotEgg mood="searching" className="mx-auto h-64" />
         </div>
       )}
     </>
@@ -133,7 +133,7 @@ function Preview({ months, onCancel }: { months: ImportedMonth[]; onCancel: () =
                 isSelected={isChosen(month)}
                 onChange={(selected) => setChoices({ ...choices, [month]: selected })}
               >
-                <span className="font-bold font-display text-xl">
+                <span className="font-semibold font-display text-xl">
                   {capitalize(format.month(month))}
                 </span>
                 <span className="block text-soft">{t('entries', { count: entries.length })}</span>
@@ -149,7 +149,7 @@ function Preview({ months, onCancel }: { months: ImportedMonth[]; onCancel: () =
                 </div>
               </dl>
               {filled.has(month) && (
-                <p className="mt-3 rounded-xl bg-butter px-3 py-2 font-medium text-coal text-sm">
+                <p className="mt-3 rounded-xl bg-shell px-3 py-2 font-medium text-coal text-sm">
                   {t('alreadyFilled')}
                 </p>
               )}

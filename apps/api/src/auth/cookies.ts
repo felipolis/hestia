@@ -1,4 +1,4 @@
-import { LOCALE_COOKIE, type Locale } from '@hestia/contracts';
+import { LOCALE_COOKIE, type Locale } from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
 import type { CookieOptions, Request, Response } from 'express';
 import { ApiEnvironment } from '../config/environment.js';
@@ -20,8 +20,8 @@ export class Cookies {
     const secure = environment.siteUrl.protocol === 'https:';
     // With this prefix the browser itself refuses a cookie planted by a subdomain.
     const prefix = secure ? '__Host-' : '';
-    this.sessionName = `${prefix}hestia-session`;
-    this.deviceName = `${prefix}hestia-device`;
+    this.sessionName = `${prefix}juno-session`;
+    this.deviceName = `${prefix}juno-device`;
     this.options = { httpOnly: true, secure, sameSite: 'lax', path: '/' };
   }
 

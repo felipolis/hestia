@@ -10,7 +10,7 @@ import {
   type PaymentMethodInput,
   paymentMethodInputSchema,
   updateCurrencySchema,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import {
   Body,
   Controller,

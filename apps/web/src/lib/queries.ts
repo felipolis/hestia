@@ -5,8 +5,8 @@ import type {
   PasskeySummary,
   Series,
   SessionSummary,
-} from '@hestia/contracts';
-import type { Month, MonthBalance } from '@hestia/money';
+} from '@juno/contracts';
+import type { Month, MonthBalance } from '@juno/money';
 import { queryOptions } from '@tanstack/react-query';
 import { api } from './api';
 

@@ -1,10 +1,10 @@
 /** Everything the screens say, in English. The other languages have the same keys. */
 export const en = {
   site: {
-    title: 'Hestia: your money, month by month',
+    title: 'Juno: your money, month by month',
     tagline: 'Your money, month by month',
     description:
-      'Each month in one place: what comes in, what goes out, what is still to pay and how much is left to keep the house warm.',
+      'Each month in one place: what comes in, what goes out, what is still to pay and how much is left in the pond.',
   },
   pages: {
     signIn: 'Sign in',
@@ -80,7 +80,7 @@ export const en = {
     PASSKEY_REFUSED: 'We couldn’t confirm this passkey.',
     CONFIRM_IDENTITY: 'Confirm it’s you to continue.',
     TOO_MANY_ATTEMPTS: 'Too many tries in a row. Wait a little and try again.',
-    FOREIGN_ORIGIN: 'This request didn’t come from the Hestia site.',
+    FOREIGN_ORIGIN: 'This request didn’t come from the Juno site.',
     NAME_TAKEN: 'There is already one with this name.',
     IN_USE: 'Some entries use it. To take it off the options, archive it.',
     LIMIT_REACHED: 'You reached the limit for this item.',
@@ -122,7 +122,7 @@ export const en = {
     nameTaken: 'There is already one with this name.',
   },
   colors: {
-    ember: 'Ember',
+    tangerine: 'Tangerine',
     honey: 'Honey',
     moss: 'Moss',
     teal: 'Teal',
@@ -180,22 +180,22 @@ export const en = {
   landing: {
     enter: 'Sign in',
     title: 'How much is left this month?',
-    text: 'Hestia brings together what comes in, what goes out and what is still to pay. The more is left, the stronger the fire of the house burns.',
-    start: 'Light mine',
-    roomAlt:
-      'Brasa, a smiling fireplace, waves from the middle of a living room at night, with a cat asleep on the armchair',
-    fireTitle: 'The fire tells the truth',
-    fireText:
-      'Brasa is the hearth of the house. One look and you know the month: a tall fire, plenty left; just embers, better hold back. Drag it and see.',
+    text: 'Juno brings together what comes in, what goes out and what is still to pay. The more is left, the fuller the pond.',
+    start: 'Fill my pond',
+    pondAlt:
+      'Juno, a white goose, waves from the middle of a pond, with three goslings behind her and a nest of golden eggs on the bank',
+    pondTitle: 'The pond never lies',
+    pondText:
+      'The water is your money. A full pond, plenty left and Juno swims in peace; shallow water, better hold back. All dry? She honks. Drag it and see.',
     monthTitle: 'Every bill in its place',
     monthText:
-      'Bills that change, subscriptions, installments and one-offs in separate groups. Add it once and the next ones show up by themselves. Paid it? Light it up.',
+      'Bills that change, subscriptions, installments and one-offs in separate groups. Add it once and the next ones show up by themselves. Paid it? It turns into a golden egg.',
     cardTitle: 'Purchases land on the right bill',
     cardText:
-      'Add your cards with the days they close and are due. Hestia knows which month each purchase will weigh on.',
-    doorTitle: 'The door stays locked',
+      'Add your cards with the days they close and are due. Juno knows which month each purchase will weigh on.',
+    doorTitle: 'Juno stands guard',
     noBankTitle: 'No link to your bank',
-    noBankText: 'You never hand over your bank password. Hestia only knows what you write.',
+    noBankText: 'You never hand over your bank password. Juno only knows what you write.',
     passkeyTitle: 'Sign in with your fingerprint',
     passkeyText: 'Passkeys, authenticator app and an e-mail when a new device gets in.',
     wallTitle: 'Every home has its walls',
@@ -203,7 +203,7 @@ export const en = {
     dataTitle: 'Your data is yours',
     dataText: 'Download everything or delete your account whenever you like, with one button.',
     sheetTitle: 'Bring your spreadsheet along',
-    sheetText: 'One tab per month? Hestia reads the file and sets everything up at once.',
+    sheetText: 'One tab per month? Juno reads the file and sets everything up at once.',
     signUp: 'Create my account',
     spending: 'Out of {income}, spending {expense}',
     left: '{amount} left',
@@ -244,11 +244,11 @@ export const en = {
     firstTime: 'First time here? <link>Create account</link>',
     newDevice: 'This device is new. We sent a code to {email}.',
     oneMoreStep: 'Just one more step',
-    openAuthenticator: 'Open your authenticator app and type the code for Hestia.',
+    openAuthenticator: 'Open your authenticator app and type the code for Juno.',
     typeRecovery: 'Type one of the recovery codes you saved.',
     useApp: 'Use the app',
     withoutApp: 'I don’t have the app',
-    signUpTitle: 'Let’s light the fire',
+    signUpTitle: 'Let’s fill the pond',
     signUpText: 'Your account is ready in a minute.',
     yourName: 'What should we call you?',
     terms:
@@ -267,8 +267,8 @@ export const en = {
   },
   welcome: {
     step: 'Step {step, number} of {count, number}',
-    helloTitle: 'Hi, {name}! I’m Brasa',
-    helloText: 'I look after the fire of the house. To begin, how much money do you have today?',
+    helloTitle: 'Hi, {name}! I’m Juno',
+    helloText: 'I keep an eye on your money. To begin, how much money do you have today?',
     allAccounts: 'All your accounts together',
     allAccountsHint: 'If you’re in the red, start with -. You can correct it later.',
     cardsTitle: 'Which cards do you use?',
@@ -277,19 +277,19 @@ export const en = {
     addCard: 'Add card',
     addAnotherCard: 'Add another card',
     readyTitle: 'All set. Where do we start?',
-    readyText: 'You can bring the months you already have or start with an empty house.',
+    readyText: 'You can bring the months you already have or start from scratch.',
     openMonth: 'Open my month',
     bringSheet: 'Bring my spreadsheet',
   },
-  fire: {
+  pond: {
     pastEmpty: 'I have nothing stored for this month.',
     pastRed: 'This month closed in the red.',
     pastBlack: 'This month closed in the black.',
-    empty: 'A brand new month. Add the first bill and I’ll light up.',
-    out: 'The fire went out: more is going out than you have.',
-    embers: 'Just a few embers. Can you hold back a little?',
-    low: 'A low, steady fire. The month closes in the black.',
-    high: 'What a lovely fire! There’s plenty left this month.',
+    empty: 'A brand new month. Add the first bill and I’ll start watching.',
+    dry: 'The pond ran dry: more is going out than you have.',
+    shallow: 'The water is getting shallow. Can you hold back a little?',
+    steady: 'Calm waters. The month closes in the black.',
+    full: 'What a full pond! There’s plenty left this month.',
   },
   month: {
     opening: 'Opening the month',

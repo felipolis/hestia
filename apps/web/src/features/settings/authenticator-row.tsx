@@ -5,7 +5,7 @@ import {
   type AuthenticatorSetup,
   authenticatorCodeSchema,
   type RecoveryCodes,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -192,7 +192,7 @@ function Codes({ codes, onDone }: { codes: string[]; onDone: () => void }) {
   return (
     <div className="flex flex-col gap-5">
       <p>{t('keepCodesText')}</p>
-      <ul className="grid grid-cols-2 gap-2 rounded-control bg-butter p-4 text-center font-mono font-semibold text-coal">
+      <ul className="grid grid-cols-2 gap-2 rounded-control bg-shell p-4 text-center font-mono font-semibold text-coal">
         {codes.map((code) => (
           <li key={code}>{code}</li>
         ))}

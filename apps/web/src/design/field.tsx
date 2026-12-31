@@ -19,7 +19,7 @@ export const labelClass = 'font-semibold text-[0.95rem]';
 export const inputClass = clsx(
   'min-h-13 w-full min-w-0 rounded-control border-2 border-line bg-surface px-4 text-ink',
   'outline-none transition-colors placeholder:text-soft/70 data-[hovered]:border-edge',
-  'data-[focused]:border-iris data-[invalid]:border-ember-ink',
+  'data-[focused]:border-iris data-[invalid]:border-alarm-ink',
 );
 
 export function FieldMessages({ hint }: { hint?: ReactNode }) {
@@ -30,7 +30,7 @@ export function FieldMessages({ hint }: { hint?: ReactNode }) {
           {hint}
         </Text>
       )}
-      <FieldError className="font-medium text-ember-ink text-sm" />
+      <FieldError className="font-medium text-alarm-ink text-sm" />
     </>
   );
 }

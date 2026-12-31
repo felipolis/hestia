@@ -1,5 +1,5 @@
 {
-  "name": "@hestia/api",
+  "name": "@juno/api",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "The server: accounts, homes, entries and the scheduled jobs",
@@ -15,8 +15,8 @@
     "test:integration": "vitest run tests"
   },
   "dependencies": {
-    "@hestia/contracts": "workspace:*",
-    "@hestia/money": "workspace:*",
+    "@juno/contracts": "workspace:*",
+    "@juno/money": "workspace:*",
     "@nestjs/common": "^12.7.3",
     "@nestjs/core": "^12.7.3",
     "@nestjs/platform-express": "^12.7.3",
@@ -36,7 +36,7 @@
     "zod-openapi": "^6.0.3"
   },
   "devDependencies": {
-    "@hestia/tsconfig": "workspace:*",
+    "@juno/tsconfig": "workspace:*",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/node": "catalog:",

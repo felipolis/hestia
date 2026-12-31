@@ -1,5 +1,5 @@
 /**
- * Frees the disk of everything working on Hestia generates or downloads: installed dependencies,
+ * Frees the disk of everything working on Juno generates or downloads: installed dependencies,
  * builds, caches, test results, and what it leaves in Docker. Turns the local database and mailbox
  * off first.
  *
@@ -76,20 +76,20 @@ function cleanInfra(): void {
 
 /** The images that trying the production recipe on this computer leaves, unless in use. */
 function cleanProductionImages(): void {
-  for (const name of ['hestia-api', 'hestia-web', 'caddy:2-alpine']) {
+  for (const name of ['juno-api', 'juno-web', 'caddy:2-alpine']) {
     const users = linesOf(docker('ps', '--all', '--quiet', '--filter', `ancestor=${name}`));
     const images = new Set(linesOf(docker('image', 'ls', '--quiet', name)));
     if (images.size > 0 && users.length === 0) docker('image', 'rm', ...images);
   }
 }
 
-/** The steps that mention the folder of Hestia inside the image, and all that was built on them. */
+/** The steps that mention the folder of Juno inside the image, and all that was built on them. */
 function cleanBuildCache(): void {
   const records = linesOf(docker('buildx', 'du', '--format', 'json')).map(
     (line) => JSON.parse(line) as CacheRecord,
   );
   const ours = new Set(
-    records.filter(({ Description }) => Description?.includes(' /hestia')).map(({ ID }) => ID),
+    records.filter(({ Description }) => Description?.includes(' /juno')).map(({ ID }) => ID),
   );
   let known: number;
   do {

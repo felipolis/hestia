@@ -55,7 +55,7 @@ export async function signUp(page: Page, email: string): Promise<void> {
   await page.getByRole('button', { name: 'Criar conta' }).click();
   await expect(page.getByRole('heading', { name: 'Confira seu e-mail' })).toBeVisible();
   await page.getByLabel('Código').fill(await readCode(email, 'código'));
-  await expect(page.getByRole('heading', { name: 'Eu sou o Brasa' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Eu sou a Juno' })).toBeVisible();
   await toComeAlive(page.getByRole('button', { name: 'Continuar' }));
 }
 

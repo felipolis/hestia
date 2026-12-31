@@ -1,4 +1,4 @@
-import { LOCALE_COOKIE, type Locale } from '@hestia/contracts';
+import { LOCALE_COOKIE, type Locale } from '@juno/contracts';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { api } from './api';

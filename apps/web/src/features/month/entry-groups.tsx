@@ -10,8 +10,8 @@ import {
   faTag,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import type { Entry } from '@hestia/contracts';
-import type { Month } from '@hestia/money';
+import type { Entry } from '@juno/contracts';
+import type { Month } from '@juno/money';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { Button } from '@/design/button';
@@ -57,7 +57,7 @@ export function EntryGroups({
         <section aria-label={t('yearly')} className="overflow-hidden rounded-card bg-surface">
           <header className="flex items-center gap-3 px-4 pt-4">
             <KindBadge kind="yearly" />
-            <h3 className="font-bold text-lg leading-tight">{t('yearly')}</h3>
+            <h3 className="font-semibold text-lg leading-tight">{t('yearly')}</h3>
           </header>
           <RestingFold month={month} entries={resting} />
         </section>
@@ -87,7 +87,7 @@ function Group({
       <header className="flex items-center gap-3 px-4 pt-4 pb-2">
         <GroupBadge group={group} />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-bold text-lg leading-tight">{name}</h3>
+          <h3 className="truncate font-semibold text-lg leading-tight">{name}</h3>
           <p className="text-sm text-soft">
             {isBill && `${t('month.dueDay', { day: method.dueDay ?? 1 })} · `}
             {paid === total
@@ -104,7 +104,7 @@ function Group({
             {isPaid ? t('common.undo') : t('month.payBill')}
           </Button>
         )}
-        <p className="font-bold font-display text-lg">{format.money(total)}</p>
+        <p className="font-semibold font-display text-lg">{format.money(total)}</p>
       </header>
       <EntryList month={month} entries={entries} />
       {children}
@@ -120,7 +120,7 @@ function GroupBadge({ group: { kind, category, method } }: { group: EntryGroup }
 
 function KindBadge({ kind }: { kind: GroupKind }) {
   return (
-    <span className="grid size-9 shrink-0 place-items-center rounded-arch bg-night pt-0.5 text-honey text-sm">
+    <span className="grid h-10 w-8.5 shrink-0 place-items-center rounded-egg bg-sky-far pt-1 text-ink text-sm">
       <FontAwesomeIcon icon={KIND_ICONS[kind]} />
     </span>
   );

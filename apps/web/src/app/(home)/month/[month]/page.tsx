@@ -1,4 +1,4 @@
-import { isMonth } from '@hestia/money';
+import { isMonth } from '@juno/money';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';

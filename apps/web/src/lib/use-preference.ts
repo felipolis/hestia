@@ -17,7 +17,7 @@ export function usePreference<Value extends string>(
   values: readonly Value[],
   fallback: Value,
 ): [Value, (value: Value) => void] {
-  const key = `hestia:${name}`;
+  const key = `juno:${name}`;
   const stored = useSyncExternalStore(
     subscribe,
     () => localStorage.getItem(key),

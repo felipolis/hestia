@@ -1,68 +1,101 @@
+import { faCheck } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx';
 import Image from 'next/image';
 
-/** The hearth of the logo: an arch with a flame inside. */
-export function HearthMark({ className }: { className?: string }) {
+/** The golden egg: something is done, paid or reached. */
+export function GoldenEgg({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 34" aria-hidden className={className}>
-      <path d="M0 16a16 16 0 0 1 32 0v14a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#ff5533" />
-      <path d="M7 20a9 9 0 0 1 18 0v9H7Z" fill="#2e0f33" />
-      <path
-        d="M16 13.5c3.4 4 5 6.700 5 9.600a5 5 0 0 1-10 0c0-2.900 1.600-5.600 5-9.600Z"
-        fill="#ffb52e"
-      />
-      <path
-        d="M16 20c1.700 2 2.400 3.200 2.400 4.600a2.400 2.400 0 0 1-4.800 0c0-1.400.7-2.600 2.400-4.600Z"
-        fill="#fff0b8"
-      />
-    </svg>
+    <span
+      aria-hidden
+      className={clsx(
+        'grid place-items-center rounded-egg bg-honey pt-0.5 text-coal text-xs',
+        'shadow-[inset_-3px_-4px_0_#f0a01f]',
+        className,
+      )}
+    >
+      <FontAwesomeIcon icon={faCheck} />
+    </span>
   );
 }
 
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={clsx('inline-flex items-center gap-2.5', className)}>
-      <HearthMark className="h-[1.35em] w-auto" />
-      <span className="font-display font-extrabold tracking-tight">hestia</span>
+      <Image src="/art/logo.webp" alt="" width={203} height={240} className="h-[1.5em] w-auto" />
+      <span className="font-semibold font-display tracking-tight">juno</span>
     </span>
   );
 }
 
 /** The size of each drawing of the mascot. */
-const MOODS = {
-  hello: [879, 1100],
-  ecstatic: [562, 746],
-  calm: [443, 684],
-  worried: [476, 656],
-  sleeping: [539, 642],
-  searching: [569, 670],
-  guarding: [441, 694],
+export const MASCOT_SIZES = {
+  hello: [413, 486],
+  proud: [479, 495],
+  calm: [336, 479],
+  worried: [343, 492],
+  honking: [501, 468],
+  sleeping: [421, 347],
+  searching: [695, 560],
+  guarding: [375, 515],
+  nesting: [465, 445],
 } as const;
-export type Mood = keyof typeof MOODS;
+export type Mood = keyof typeof MASCOT_SIZES;
 
-/** The mascot: Brasa, the hearth who keeps the house. Its fire is the money left in the month. */
+/** The mascot: Juno, the goose who watches over the money. Geese once kept guard in Rome. */
 export function Mascot({
   mood,
   alt = '',
   className,
-  priority,
+  priority = false,
 }: {
   mood: Mood;
   alt?: string;
   className?: string;
   priority?: boolean;
 }) {
-  const [width, height] = MOODS[mood];
+  const [width, height] = MASCOT_SIZES[mood];
   return (
     <Image
       src={`/art/mascot/${mood}.webp`}
       alt={alt}
       width={width}
       height={height}
-      sizes="(min-width: 1024px) 360px, 240px"
+      sizes="(min-width: 1024px) 480px, 320px"
       priority={priority}
       draggable={false}
       className={clsx('select-none object-contain', className)}
     />
+  );
+}
+
+/** Juno in front of an egg: she is white, so she always needs a color behind her. */
+export function MascotEgg({
+  mood,
+  color = 'bg-sky-far',
+  className,
+  priority = false,
+}: {
+  mood: Mood;
+  color?: string;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <div
+      aria-hidden
+      className={clsx(
+        'grid aspect-5/6 shrink-0 place-items-center rounded-egg transition-colors duration-500',
+        color,
+        className,
+      )}
+    >
+      <Mascot
+        key={mood}
+        mood={mood}
+        priority={priority}
+        className="mt-[4%] h-[70%] w-[80%] animate-rise"
+      />
+    </div>
   );
 }

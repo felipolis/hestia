@@ -22,7 +22,7 @@ export class Secrets {
 
   constructor(environment: Environment) {
     const derive = (use: string) =>
-      Buffer.from(hkdfSync('sha256', environment.masterSecret, '', `hestia ${use}`, 32));
+      Buffer.from(hkdfSync('sha256', environment.masterSecret, '', `juno ${use}`, 32));
     this.passwordPepper = derive('password pepper');
     this.codeKey = derive('short codes');
     this.encryptionKey = derive('encryption');

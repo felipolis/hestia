@@ -1,4 +1,4 @@
-import type { Direction, Locale, PaymentKind, SeriesKind } from '@hestia/contracts';
+import type { Direction, Locale, PaymentKind, SeriesKind } from '@juno/contracts';
 import type { ColumnType, Generated, JSONColumnType } from 'kysely';
 
 type Instant = ColumnType<Date, Date | undefined, Date>;

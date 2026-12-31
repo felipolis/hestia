@@ -1,4 +1,4 @@
-import { toFieldProblems } from '@hestia/contracts';
+import { toFieldProblems } from '@juno/contracts';
 import type { ZodType } from 'zod';
 import { Problem } from './problem';
 

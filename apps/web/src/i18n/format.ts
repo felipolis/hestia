@@ -1,5 +1,5 @@
-import type { Currency, Locale } from '@hestia/contracts';
-import type { Cents, Month } from '@hestia/money';
+import type { Currency, Locale } from '@juno/contracts';
+import type { Cents, Month } from '@juno/money';
 
 interface DateFormat {
   /** "dezembro de 2026" */

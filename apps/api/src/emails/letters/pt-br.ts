@@ -3,8 +3,8 @@ import type { Letters } from './letters.js';
 export const ptBR: Letters = {
   codes: {
     'sign-up': {
-      subject: 'é o seu código da Hestia',
-      title: 'Vamos acender a lareira',
+      subject: 'é o seu código da Juno',
+      title: 'Vamos encher a lagoa',
       body: 'Digite este código para confirmar seu e-mail e criar sua conta.',
     },
     'sign-in': {
@@ -20,20 +20,20 @@ export const ptBR: Letters = {
     'change-email': {
       subject: 'é o código do seu novo e-mail',
       title: 'Confirme o novo endereço',
-      body: 'Digite este código na Hestia para usar este e-mail na sua conta.',
+      body: 'Digite este código na Juno para usar este e-mail na sua conta.',
     },
   },
   codeLasts: 'Vale por 10 minutos.',
   codeIsSecret: 'Nunca passe este código para ninguém.',
   alreadyRegistered: {
-    subject: 'Você já tem uma conta na Hestia',
+    subject: 'Você já tem uma conta na Juno',
     title: 'Você já é de casa',
     body: 'Tentaram criar uma conta com este e-mail, mas ele já tem uma. Entre normalmente ou, se esqueceu a senha, peça uma nova.',
   },
   noAccount: {
     subject: 'Não há conta com este e-mail',
     title: 'Não achamos sua conta',
-    body: 'Pediram uma senha nova para este e-mail, mas ele não tem conta na Hestia. Talvez você use outro endereço.',
+    body: 'Pediram uma senha nova para este e-mail, mas ele não tem conta na Juno. Talvez você use outro endereço.',
   },
   notices: {
     'new-device': {

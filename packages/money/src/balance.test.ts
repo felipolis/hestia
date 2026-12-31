@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { carryBalances, fireStrength, type MonthTotals } from './balance.js';
+import { carryBalances, type MonthTotals, waterLevel } from './balance.js';
 
 const totals = (month: string, income: number, expense: number, paid = true): MonthTotals => ({
   month,
@@ -39,10 +39,10 @@ describe('carryBalances', () => {
   });
 });
 
-describe('fireStrength', () => {
+describe('waterLevel', () => {
   const strength = (opening: number, income: number, expense: number) => {
     const [month] = carryBalances(opening, [totals('2026-01', income, expense)], '2026-01');
-    return month ? fireStrength(month) : Number.NaN;
+    return month ? waterLevel(month) : Number.NaN;
   };
 
   it('goes from full to out as the money goes', () => {

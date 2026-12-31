@@ -9,7 +9,7 @@ describe('isWeakPassword', () => {
     'senha12senha12senha12',
     'marina.souza@example.com',
     'MarinaMarinaMarina1',
-    'hestia hestia hestia',
+    'juno juno juno',
     '1234567890123456',
     'abcdefghijklmnop',
     'qwertyuiopasdfgh',

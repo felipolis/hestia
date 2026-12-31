@@ -42,7 +42,7 @@ export function Dialog({
       >
         <AriaDialog className="flex min-h-0 flex-col outline-none">
           <header className="flex items-center justify-between gap-4 pt-5 pr-4 pb-3 pl-6">
-            <Heading slot="title" className="font-bold font-display text-2xl">
+            <Heading slot="title" className="font-semibold font-display text-2xl">
               {title}
             </Heading>
             <IconButton icon={faXmark} label={t('close')} onPress={onClose} />

@@ -2,8 +2,8 @@
 
 import { faCaretDown, faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { FORECAST_MONTHS } from '@hestia/contracts';
-import { addMonths, type Month, monthOf, monthRange, today } from '@hestia/money';
+import { FORECAST_MONTHS } from '@juno/contracts';
+import { addMonths, type Month, monthOf, monthRange, today } from '@juno/money';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -14,7 +14,7 @@ import { capitalize } from '@/i18n/format';
 import { useFormat } from '@/i18n/use-format';
 
 const arrowClass =
-  'focus-ring grid size-11 shrink-0 place-items-center rounded-full bg-plum text-moonlight transition-colors hover:bg-[#5e2a65]';
+  'focus-ring grid size-11 shrink-0 place-items-center rounded-full bg-sky-near transition-colors hover:bg-surface';
 
 function Arrow({ month, isNext }: { month: Month; isNext?: boolean }) {
   const t = useTranslations('month');
@@ -40,14 +40,14 @@ export function MonthPicker({ month }: { month: Month }) {
       <div className="flex w-full items-center justify-between sm:w-auto sm:gap-2">
         <Arrow month={addMonths(month, -1)} />
         <DialogTrigger>
-          <AriaButton className="focus-ring flex min-h-11 items-center gap-2 rounded-full px-2 sm:gap-2.5 sm:px-3 transition-colors data-[hovered]:bg-plum">
-            <h1 className="font-extrabold whitespace-nowrap text-2xl tracking-tight min-[380px]:text-3xl sm:text-4xl">
+          <AriaButton className="focus-ring flex min-h-11 items-center gap-2 rounded-full px-2 sm:gap-2.5 sm:px-3 transition-colors data-[hovered]:bg-sky-near">
+            <h1 className="font-semibold whitespace-nowrap text-2xl tracking-tight min-[380px]:text-3xl sm:text-4xl">
               {capitalize(format.monthName(month))}
-              <span className="ml-1.5 font-semibold text-base text-dusk sm:ml-2 sm:text-2xl">
+              <span className="ml-1.5 font-semibold text-base text-sky-soft sm:ml-2 sm:text-2xl">
                 {month.slice(0, 4)}
               </span>
             </h1>
-            <FontAwesomeIcon icon={faCaretDown} className="text-dusk" />
+            <FontAwesomeIcon icon={faCaretDown} className="text-sky-soft" />
           </AriaButton>
           <Popover
             placement="bottom start"
@@ -63,7 +63,7 @@ export function MonthPicker({ month }: { month: Month }) {
       {month !== current && (
         <Link
           href={`/month/${current}`}
-          className="focus-ring grid min-h-11 place-items-center rounded-full bg-butter px-4 font-display font-semibold text-coal text-sm"
+          className="focus-ring grid min-h-11 place-items-center rounded-full bg-shell px-4 font-display font-semibold text-coal text-sm"
         >
           {t('today')}
         </Link>
@@ -94,7 +94,7 @@ function YearGrid({
           isDisabled={year <= 2000}
           onPress={() => setYear(year - 1)}
         />
-        <span className="font-bold font-display text-xl">{year}</span>
+        <span className="font-semibold font-display text-xl">{year}</span>
         <IconButton
           icon={faChevronRight}
           label={t('nextYear')}
@@ -117,8 +117,8 @@ function YearGrid({
                 aria-current={option === month ? 'page' : undefined}
                 className={clsx(
                   'focus-ring grid min-h-12 place-items-center rounded-xl font-semibold transition-colors',
-                  option === month ? 'bg-ember text-coal' : 'hover:bg-sunken',
-                  option === current && option !== month && 'bg-butter text-coal',
+                  option === month ? 'bg-beak text-coal' : 'hover:bg-sunken',
+                  option === current && option !== month && 'bg-shell text-coal',
                 )}
               >
                 {format.shortMonth(option)}

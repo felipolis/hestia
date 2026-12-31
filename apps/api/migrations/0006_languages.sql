@@ -1,6 +1,6 @@
 -- Up Migration
 
--- Whoever came before Hestia spoke English signed up in Portuguese.
+-- Whoever came before Juno spoke English signed up in Portuguese.
 ALTER TABLE users ADD COLUMN locale text NOT NULL DEFAULT 'pt-BR' CHECK (locale IN ('en', 'pt-BR'));
 ALTER TABLE users ALTER COLUMN locale DROP DEFAULT;
 

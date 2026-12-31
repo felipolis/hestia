@@ -1,5 +1,5 @@
 {
-  "name": "@hestia/contracts",
+  "name": "@juno/contracts",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "What the API receives and answers, shared by the server and the site",
@@ -16,11 +16,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hestia/money": "workspace:*",
+    "@juno/money": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@hestia/tsconfig": "workspace:*",
+    "@juno/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:"
   }

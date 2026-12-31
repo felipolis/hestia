@@ -1,6 +1,6 @@
-# The two ready-made pieces Hestia runs on. The site and the API run on the machine (turbo dev).
+# The two ready-made pieces Juno runs on. The site and the API run on the machine (turbo dev).
 # Passwords here only open a database on your own computer.
-name: hestia
+name: juno
 
 services:
   postgres:
@@ -19,7 +19,7 @@ services:
       timeout: 3s
       retries: 30
 
-  # Receives every e-mail Hestia sends and delivers none: read them at http://localhost:4925.
+  # Receives every e-mail Juno sends and delivers none: read them at http://localhost:4925.
   mailpit:
     image: axllent/mailpit:v1.35.1
     ports:

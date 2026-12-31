@@ -3,7 +3,7 @@
 import {
   faBinoculars,
   faCreditCard,
-  faFire,
+  faEgg,
   faPlus,
   faRepeat,
   faSliders,
@@ -19,7 +19,7 @@ import { Button } from '@/design/button';
 import { useEntryDialog } from '@/features/entry-form/entry-dialog';
 
 const PLACES = [
-  { href: '/month', name: 'month', icon: faFire },
+  { href: '/month', name: 'month', icon: faEgg },
   { href: '/forecast', name: 'forecast', icon: faBinoculars },
   { href: '/repeats', name: 'repeats', icon: faRepeat },
   { href: '/cards', name: 'cards', icon: faCreditCard },
@@ -61,7 +61,7 @@ export function SideBar() {
                 >
                   <FontAwesomeIcon
                     icon={icon}
-                    className={clsx('w-5! text-base', isHere && 'text-ember')}
+                    className={clsx('w-5! text-base', isHere && 'text-beak')}
                   />
                   {t(name)}
                 </Link>
@@ -85,7 +85,7 @@ export function BottomBar() {
       <AriaButton
         aria-label={t('add')}
         onPress={() => create({ month })}
-        className="focus-ring absolute right-4 bottom-full mb-4 grid h-17 w-15 place-items-center rounded-arch bg-ember pt-1 text-2xl text-coal shadow-[0_4px_0_#c23a1c,0_14px_28px_-8px_rgb(46_15_51/0.5)] transition-transform data-[pressed]:translate-y-1"
+        className="focus-ring absolute right-4 bottom-full mb-4 grid h-18 w-15 place-items-center rounded-egg bg-beak pt-1 text-2xl text-coal shadow-[0_4px_0_#cf6509,0_14px_28px_-8px_rgb(16_41_74/0.5)] transition-transform data-[pressed]:translate-y-1"
       >
         <FontAwesomeIcon icon={faPlus} />
       </AriaButton>
@@ -109,7 +109,7 @@ export function BottomBar() {
                   <span
                     className={clsx(
                       'grid h-7 w-12 place-items-center rounded-full text-base transition-colors',
-                      isHere && 'bg-ember text-coal',
+                      isHere && 'bg-beak text-coal',
                     )}
                   >
                     <FontAwesomeIcon icon={icon} />

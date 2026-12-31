@@ -1,8 +1,8 @@
-# Hestia on a server of its own. Fill `.env` from `.env.example` and see docs/production.md.
-name: hestia-production
+# Juno on a server of its own. Fill `.env` from `.env.example` and see docs/production.md.
+name: juno-production
 
 x-api: &api
-  image: hestia-api
+  image: juno-api
   build:
     context: ../..
     dockerfile: infra/production/Dockerfile
@@ -23,7 +23,7 @@ services:
     depends_on: [web]
 
   web:
-    image: hestia-web
+    image: juno-web
     restart: unless-stopped
     build:
       context: ../..

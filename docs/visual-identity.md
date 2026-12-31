@@ -1,49 +1,53 @@
 # Visual identity
 
-Hestia is the Greek goddess of the hearth, the center of the house. Everything starts there.
+Juno is the Roman goddess in whose temple, Juno Moneta, Rome minted its coins: the word “money” comes
+from there. The geese of that temple once woke up the city in time to save it. Everything starts there.
 
 ## The idea
 
-The month is a hearth and the money left is the fire. The number is still there, large; the fire
-only makes you understand before you read.
+The month is a pond and the money left is the water. The number is still there, large; the pond only
+makes you understand before you read. The scene is `features/month/pond.tsx`: Juno floats, and goes
+up and down with the water.
 
-## Brasa
+## Juno
 
-The character, whose name is Portuguese for “ember”. A coral hearth with a lit mouth and a chimney
-that puffs pink smoke. The mood comes from `readFire`, in `features/month/fire.ts`: celebrating,
-smiling, worried or asleep in a corner. Never scolding.
+The character: a chubby white goose. The mood comes from `readPond`, in `features/month/pond-state.ts`:
+proud with the pond full, calm, worried in the shallows, honking when it runs dry, asleep in a month
+with nothing. She stands guard, in a centurion’s helmet, wherever the subject is security. She warns,
+and never scolds.
 
-## The arch
+## The egg
 
-It is the signature. The same arch of the mouth of the hearth shows up where it matters:
+It is the signature. The same egg shows up where it matters:
 
-- the five waves of heat behind Brasa: each one lit is a fifth of the month still in hand;
-- the paid mark: an empty arch that lights up;
-- the cards, the columns of the forecast, the add button on phones and the boxes for codes.
+- the paid mark: an empty egg that turns to gold;
+- the steps of the welcome, the logo, the add button on phones and the boxes for codes;
+- the frame of Juno, where she stands alone.
 
 ## Colors
 
-Flat blocks, with no gradients or glass. The values are in `app/globals.css`, each with its light and
-dark pair.
+Flat blocks, with no gradients or glass. By day in the light theme, by night in the dark one. The
+values are in `app/globals.css`, each with its light and dark pair.
 
-| Name          | Use                                             |
-| ------------- | ----------------------------------------------- |
-| Night, plum   | The back of the hearth and the ink of the texts |
-| Ember         | The main action of the screen, and only it      |
-| Honey, butter | The fire and what is lit                        |
-| Mint, rose    | What comes in and what goes out                 |
+| Name       | Use                                              |
+| ---------- | ------------------------------------------------ |
+| Sky, pond  | The scene of the month, charts and progress bars |
+| Beak       | The main action of the screen, and only it       |
+| Honey      | The golden egg and what is done                  |
+| Mint, rose | What comes in and what goes out                  |
+| Alarm      | What went wrong, and a balance below zero        |
+| Ink, coal  | The texts, in the navy of Juno’s eyes            |
 
 Color is never the only clue: every state also has text, shape or position.
 
 ## Type
 
-Gabarito for titles and numbers, Figtree for the rest. Cents are smaller than reais.
+Fredoka for titles and numbers, Figtree for the rest. Cents are smaller than reais.
 
 ## Voice
 
-Short sentences, from someone who lives with you: “What a lovely fire! There’s plenty left this
-month.” No banking terms and no guilt. Each language is written on its own, not translated word for
-word.
+Short sentences, from Juno herself: “What a full pond! There’s plenty left this month.” No banking
+terms and no guilt. Each language is written on its own, not translated word for word.
 
 ## Images
 

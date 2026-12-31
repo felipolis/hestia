@@ -1,11 +1,10 @@
 'use client';
 
 import { faArrowRight, faFileImport, faPlus } from '@fortawesome/free-solid-svg-icons';
-import { homeSettingsSchema } from '@hestia/contracts';
-import clsx from 'clsx';
+import { homeSettingsSchema } from '@juno/contracts';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
-import { Logo, Mascot, type Mood } from '@/design/brand';
+import { GoldenEgg, Logo, MascotEgg, type Mood } from '@/design/brand';
 import { Button } from '@/design/button';
 import { MoneyField } from '@/design/money-field';
 import { Notice } from '@/design/notice';
@@ -18,18 +17,18 @@ import { useSetup } from '@/lib/use-setup';
 import { validate } from '@/lib/validate';
 
 const STEPS: { mood: Mood; color: string }[] = [
-  { mood: 'hello', color: 'bg-butter' },
-  { mood: 'searching', color: 'bg-rose' },
-  { mood: 'ecstatic', color: 'bg-honey' },
+  { mood: 'hello', color: 'bg-shell' },
+  { mood: 'searching', color: 'bg-sky-far' },
+  { mood: 'nesting', color: 'bg-mint' },
 ];
 
-/** Three questions and the house is ready. */
+/** Three questions and the pond is ready. */
 export function WelcomeFlow({ name }: { name: string }) {
   const t = useTranslations('welcome');
   const common = useTranslations('common');
   const [step, setStep] = useState(0);
   const [openingBalance, setOpeningBalance] = useState(0);
-  const { mood, color } = STEPS[step] ?? { mood: 'hello', color: 'bg-butter' };
+  const { mood, color } = STEPS[step] ?? { mood: 'hello', color: 'bg-shell' };
 
   const finish = useAction(async (destination: string) => {
     await api.put('/setup', validate(homeSettingsSchema, { openingBalance }));
@@ -47,11 +46,13 @@ export function WelcomeFlow({ name }: { name: string }) {
         <p className="flex gap-1.5">
           <span className="sr-only">{t('step', { step: step + 1, count: STEPS.length })}</span>
           {STEPS.map((each, index) => (
-            <span
-              key={each.mood}
-              aria-hidden
-              className={clsx('h-6 w-5 rounded-arch', index <= step ? 'bg-ember' : 'bg-line')}
-            />
+            <span key={each.mood} aria-hidden className="h-7 w-5.5">
+              {index <= step ? (
+                <GoldenEgg className="h-full motion-safe:animate-hatch" />
+              ) : (
+                <span className="block h-full rounded-egg border-2 border-edge" />
+              )}
+            </span>
           ))}
         </p>
       </div>
@@ -102,15 +103,12 @@ export function WelcomeFlow({ name }: { name: string }) {
             </Button>
           )}
         </div>
-        <div
-          aria-hidden
-          className={clsx(
-            'order-1 mx-auto flex h-60 w-52 items-end justify-center rounded-t-full transition-colors duration-500 md:order-2 md:h-120 md:w-full',
-            color,
-          )}
-        >
-          <Mascot key={mood} mood={mood} priority className="h-[76%] w-auto animate-rise" />
-        </div>
+        <MascotEgg
+          mood={mood}
+          color={color}
+          priority
+          className="order-1 mx-auto h-64 md:order-2 md:h-auto md:w-full"
+        />
       </div>
     </main>
   );
@@ -120,7 +118,7 @@ function Question({ title, text, children }: { title: string; text: string; chil
   return (
     <>
       <header>
-        <h1 className="font-extrabold text-4xl tracking-tight sm:text-5xl">{title}</h1>
+        <h1 className="font-semibold text-4xl tracking-tight sm:text-5xl">{title}</h1>
         <p className="mt-3 text-lg text-soft">{text}</p>
       </header>
       {children}

@@ -1,4 +1,4 @@
-import type { PasskeyCeremony } from '@hestia/contracts';
+import type { PasskeyCeremony } from '@juno/contracts';
 import {
   type PublicKeyCredentialCreationOptionsJSON,
   type PublicKeyCredentialRequestOptionsJSON,

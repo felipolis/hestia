@@ -1,4 +1,4 @@
-import { monthOf, today } from '@hestia/money';
+import { monthOf, today } from '@juno/money';
 import { redirect } from 'next/navigation';
 
 export default function CurrentMonthPage() {

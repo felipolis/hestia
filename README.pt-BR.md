@@ -2,40 +2,41 @@
 
 <img src="apps/web/src/app/icon.png" alt="" width="88">
 
-# Hestia
+# Juno
 
-**O seu dinheiro, mês a mês, em volta de um fogo quentinho.**
+**O seu dinheiro, mês a mês, com uma gansa de guarda.**
 
-Cada mês é uma lareira. Quanto mais sobra, mais forte o fogo.<br>
-Olhou para o Brasa, a lareira da casa, já sabe como o mês vai.
+Cada mês é uma lagoa. Quanto mais sobra, mais alta a água.<br>
+Olhou para a Juno, a gansa que mora ali, já sabe como o mês vai.
 
-[![checks](https://github.com/felipolis/hestia/actions/workflows/checks.yaml/badge.svg)](https://github.com/felipolis/hestia/actions/workflows/checks.yaml)
-[![licença: AGPL-3.0](https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0-ff5533)](LICENSE)
+[![checks](https://github.com/felipolis/juno/actions/workflows/checks.yaml/badge.svg)](https://github.com/felipolis/juno/actions/workflows/checks.yaml)
+[![licença: AGPL-3.0](https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0-2f97f0)](LICENSE)
 
 [English](README.md) · **Português**
 
-<img src="docs/images/pt-BR/month.png" alt="A tela do mês: a lareira acesa mostra quanto deve sobrar" width="900">
+<img src="docs/images/pt-BR/month.png" alt="A tela do mês: a Juno boia na lagoa cheia, ao lado de quanto deve sobrar" width="900">
 
 </div>
 
 ## Por quê
 
 O controle do mês costuma morar em uma planilha, com uma aba para cada um. Funciona, mas tem cara de
-trabalho. A Hestia fica com a parte boa, um mês de cada vez, e devolve a pergunta que importa:
+trabalho. A Juno fica com a parte boa, um mês de cada vez, e devolve a pergunta que importa:
 **quanto sobra?**
 
-O nome vem da deusa grega da lareira, o centro da casa.
+O nome vem da deusa romana em cujo templo se faziam moedas, e que nos deu a palavra “moeda”. Os gansos
+dela já salvaram Roma, grasnando na hora certa.
 
 ## O que ela faz
 
 |                                 |                                                                                                                                           |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 🔥 **O mês inteiro de uma vez** | Quanto deve sobrar, quanto há na conta agora, o que entrou, o que saiu e o que falta pagar. O saldo passa de um mês para o outro sozinho. |
+| 🪿 **O mês inteiro de uma vez** | Quanto deve sobrar, quanto há na conta agora, o que entrou, o que saiu e o que falta pagar. O saldo passa de um mês para o outro sozinho. |
 | 🔁 **Lance uma vez**            | Contas de todo mês, de todo ano e parcelas voltam sozinhas. As anuais esperam no fim da lista até o mês delas.                            |
 | 💳 **Cartões que sabem o dia**  | Diga quando cada cartão fecha e vence, e toda compra cai na fatura certa.                                                                 |
 | 🔭 **Um ano à frente**          | Previsão de doze meses com tudo o que você já sabe.                                                                                       |
 | 🗂️ **Do seu jeito de olhar**    | Agrupe as saídas por repetição, pagamento, categoria ou situação.                                                                         |
-| 📄 **Traga sua planilha**       | Uma aba por mês? A Hestia lê o arquivo no seu navegador, sem enviar, e monta tudo.                                                        |
+| 📄 **Traga sua planilha**       | Uma aba por mês? A Juno lê o arquivo no seu navegador, sem enviar, e monta tudo.                                                          |
 | 🌍 **Português e inglês**       | Segue o seu navegador, e você troca quando quiser. Real, dólar ou euro: a moeda é uma escolha à parte.                                    |
 
 <p align="center">
@@ -47,14 +48,14 @@ O nome vem da deusa grega da lareira, o centro da casa.
 </p>
 
 <p align="center">
-  <img src="docs/images/pt-BR/forecast.png" alt="A previsão: uma fileira de lareiras, uma por mês" width="900">
+  <img src="docs/images/pt-BR/forecast.png" alt="A previsão: uma fileira de colunas de água, uma por mês" width="900">
 </p>
 
 ## A porta fica trancada
 
 É do dinheiro das pessoas que se trata, então a segurança veio primeiro.
 
-- **Sem ligação com o banco.** A Hestia só sabe o que você escreve. Número de cartão, nunca.
+- **Sem ligação com o banco.** A Juno só sabe o que você escreve. Número de cartão, nunca.
 - **Passkeys, aplicativo autenticador e códigos de recuperação**, e um código por e-mail em cada
   aparelho novo.
 - **Senhas com Argon2id**, com uma chave guardada fora do banco de dados.
@@ -69,8 +70,8 @@ Precisa de [Node 26](https://nodejs.org), [pnpm](https://pnpm.io) e
 [Docker](https://www.docker.com).
 
 ```sh
-git clone https://github.com/felipolis/hestia.git
-cd hestia
+git clone https://github.com/felipolis/juno.git
+cd juno
 pnpm install
 pnpm dev
 ```
@@ -124,7 +125,7 @@ Três regras sustentam tudo:
 | `pnpm clean:all`        | Libera o disco e guarda os lançamentos |
 
 O `pnpm clean:all` apaga o que dá para baixar ou montar de novo: dependências, builds, caches e o que
-a Hestia deixa no Docker. O banco fica. Feche antes o editor e o `pnpm dev`; para voltar, rode
+a Juno deixa no Docker. O banco fica. Feche antes o editor e o `pnpm dev`; para voltar, rode
 `pnpm install` e `pnpm dev`.
 
 ## Participe
@@ -133,7 +134,7 @@ Ideias, relatos de erro e pull requests são bem-vindos, em português ou inglê
 código, rode `pnpm check`. Para acrescentar um idioma, copie `apps/web/src/i18n/messages/en.ts`: os
 tipos apontam tudo o que falta.
 
-Achou uma falha de segurança? [Conte em particular](https://github.com/felipolis/hestia/security/advisories/new), por favor.
+Achou uma falha de segurança? [Conte em particular](https://github.com/felipolis/juno/security/advisories/new), por favor.
 
 ## Licença
 

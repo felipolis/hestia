@@ -1,7 +1,7 @@
 'use client';
 
-import type { Direction, Entry } from '@hestia/contracts';
-import { type Month, monthOf, today } from '@hestia/money';
+import type { Direction, Entry } from '@juno/contracts';
+import { type Month, monthOf, today } from '@juno/money';
 import { useTranslations } from 'next-intl';
 import { createContext, type ReactNode, useContext, useMemo, useState } from 'react';
 import { Dialog } from '@/design/dialog';

@@ -1,4 +1,4 @@
-import type { Category, PaymentMethod } from '@hestia/contracts';
+import type { Category, PaymentMethod } from '@juno/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { queries } from './queries';

@@ -1,4 +1,4 @@
-import type { Locale, SignInInput, SignInResult, SignInSecondStepInput } from '@hestia/contracts';
+import type { Locale, SignInInput, SignInResult, SignInSecondStepInput } from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { type Connection, Database } from '../database/database.js';

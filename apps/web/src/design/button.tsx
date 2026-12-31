@@ -56,7 +56,7 @@ export function IconButton({ icon, label, className, ...props }: IconButtonProps
       </AriaButton>
       <Tooltip
         offset={6}
-        className="rounded-lg bg-coal px-2.5 py-1.5 font-medium text-moonlight text-sm shadow-float"
+        className="rounded-lg bg-coal px-2.5 py-1.5 font-medium text-foam text-sm shadow-float"
       >
         {label}
       </Tooltip>

@@ -1,8 +1,8 @@
 {
-  "name": "hestia",
+  "name": "juno",
   "private": true,
   "license": "AGPL-3.0-only",
-  "description": "Personal finance, month by month: each month is a hearth, and the fire shows how much is left",
+  "description": "Personal finance, month by month: each month is a pond, and the water shows how much is left",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {

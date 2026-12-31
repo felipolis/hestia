@@ -2,13 +2,13 @@
 
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
+  faCircleCheck,
   faCreditCard,
-  faFire,
   faPlus,
   faRepeat,
   faShapes,
 } from '@fortawesome/free-solid-svg-icons';
-import { type Month, monthOf, today } from '@hestia/money';
+import { type Month, monthOf, today } from '@juno/money';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
@@ -24,8 +24,8 @@ import { useSetup } from '@/lib/use-setup';
 import { AdjustBalanceDialog } from './adjust-balance';
 import { EntryGroups, EntryList } from './entry-groups';
 import { GROUPINGS, type Grouping, groupEntries } from './groups';
-import { Hearth } from './hearth';
 import { MonthFigures } from './month-figures';
+import { MonthHero } from './month-hero';
 import { MonthPicker } from './month-picker';
 import { RestingRows } from './resting';
 import { Spending } from './spending';
@@ -39,7 +39,7 @@ const GROUPING_CHOICES: {
   { value: 'repeat', label: 'byRepeat', icon: faRepeat },
   { value: 'payment', label: 'byPayment', icon: faCreditCard },
   { value: 'category', label: 'byCategory', icon: faShapes },
-  { value: 'status', label: 'byStatus', icon: faFire },
+  { value: 'status', label: 'byStatus', icon: faCircleCheck },
 ];
 
 export function MonthScreen({ month }: { month: Month }) {
@@ -61,7 +61,7 @@ export function MonthScreen({ month }: { month: Month }) {
   const restingExpenses = data.resting.filter(({ direction }) => direction === 'expense');
   return (
     <div className="flex flex-col gap-4 lg:gap-5">
-      <Hearth
+      <MonthHero
         balance={data.balance}
         picker={<MonthPicker month={month} />}
         isPast={month < current}
@@ -73,7 +73,7 @@ export function MonthScreen({ month }: { month: Month }) {
       <div className="grid grid-cols-1 items-start gap-x-5 gap-y-8 pt-3 xl:grid-cols-[minmax(0,1fr)_21rem] 2xl:grid-cols-[minmax(0,1fr)_24rem]">
         <section aria-labelledby="expenses" className="order-2 min-w-0 xl:order-1">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 id="expenses" className="font-bold text-2xl">
+            <h2 id="expenses" className="font-semibold text-2xl">
               {t('expenses')}
             </h2>
             {expenses.length > 0 && (
@@ -115,7 +115,7 @@ export function MonthScreen({ month }: { month: Month }) {
         <div className="order-1 flex min-w-0 flex-col gap-5 xl:order-2">
           <section aria-label={t('income')} className="overflow-hidden rounded-card bg-surface">
             <header className="flex items-center justify-between gap-3 px-5 pt-4 pb-2">
-              <h2 className="font-bold text-2xl">{t('income')}</h2>
+              <h2 className="font-semibold text-2xl">{t('income')}</h2>
               <Button
                 size="small"
                 look="secondary"
@@ -158,7 +158,7 @@ function MonthSkeleton() {
   return (
     <div aria-busy className="flex animate-pulse flex-col gap-4 lg:gap-5">
       <span className="sr-only">{t('opening')}</span>
-      <div className="h-120 rounded-[2rem] bg-night md:h-88" />
+      <div className="h-120 rounded-[2rem] bg-sky-far md:h-93" />
       <div className="grid gap-3 sm:grid-cols-3">
         {['a', 'b', 'c'].map((key) => (
           <div key={key} className="h-34 rounded-card bg-sunken" />

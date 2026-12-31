@@ -16,7 +16,7 @@ const SEQUENCES = [
 export function isWeakPassword(password: string, owner: { name: string; email: string }): boolean {
   const lower = password.normalize('NFKC').toLowerCase();
   const letters = lower.replace(/[^\p{L}\p{N}]/gu, '');
-  const personal = [owner.email, owner.email.split('@')[0] ?? '', owner.name, 'hestia'];
+  const personal = [owner.email, owner.email.split('@')[0] ?? '', owner.name, 'juno'];
   const withoutPersonal = personal
     .map((word) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''))
     .filter((word) => word.length >= 3)

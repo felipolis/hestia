@@ -8,7 +8,7 @@ import type {
   Series,
   SeriesKind,
   UpdateEntryInput,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import {
   addMonths,
   carryBalances,
@@ -16,11 +16,11 @@ import {
   type MonthBalance,
   monthOf,
   today,
-} from '@hestia/money';
+} from '@juno/money';
 import { Injectable } from '@nestjs/common';
 import { type Selectable, sql } from 'kysely';
 import pg from 'pg';
-import type { HestiaTransaction } from '../database/database.js';
+import type { JunoTransaction } from '../database/database.js';
 import { HomeDatabase, type HomeMember } from '../database/home-database.js';
 import type { Schema } from '../database/schema.js';
 import { Refusal } from '../security/refusal.js';
@@ -83,7 +83,7 @@ export class EntriesService {
   }
 
   private async insert(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     homeId: string,
     input: CreateEntryInput,
   ): Promise<{ id: string }> {
@@ -201,7 +201,7 @@ export class EntriesService {
 
   /** A new day for a bill is a new day for the next ones; a purchase keeps one date for all. */
   private async moveFollowing(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     { series_id: seriesId, occurrence: from, kind }: LockedEntry,
     date: string | null,
   ): Promise<void> {
@@ -346,7 +346,7 @@ export class EntriesService {
   }
 
   private async readBalances(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     homeId: string,
     until: Month,
   ): Promise<MonthBalance[]> {
@@ -374,7 +374,7 @@ export class EntriesService {
   }
 
   private async sumByCategory(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     homeId: string,
     month: Month,
   ): Promise<Record<string, number>> {
@@ -390,7 +390,7 @@ export class EntriesService {
   }
 
   private async listEntries(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     homeId: string,
     month: Month,
   ): Promise<Entry[]> {
@@ -403,7 +403,7 @@ export class EntriesService {
   }
 
   private listUnsettled(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     homeId: string,
     month: Month,
   ): Promise<MonthView['unsettled']> | [] {
@@ -420,7 +420,7 @@ export class EntriesService {
   }
 
   private async listResting(
-    transaction: HestiaTransaction,
+    transaction: JunoTransaction,
     homeId: string,
     month: Month,
     here: Entry[],
@@ -441,7 +441,7 @@ export class EntriesService {
       .sort((a, b) => a.month.localeCompare(b.month));
   }
 
-  private selectEntries(transaction: HestiaTransaction, homeId: string) {
+  private selectEntries(transaction: JunoTransaction, homeId: string) {
     return transaction
       .selectFrom('entries')
       .leftJoin('series', 'series.id', 'entries.series_id')
@@ -482,7 +482,7 @@ export class EntriesService {
   }
 
   /** The entry and its series, both held until the change is done. */
-  private async lock(transaction: HestiaTransaction, homeId: string, id: string) {
+  private async lock(transaction: JunoTransaction, homeId: string, id: string) {
     const found = await transaction
       .selectFrom('entries')
       .select('series_id')
@@ -509,7 +509,7 @@ export class EntriesService {
     return { ...entry, ...series };
   }
 
-  private async checkRoom(transaction: HestiaTransaction, homeId: string): Promise<void> {
+  private async checkRoom(transaction: JunoTransaction, homeId: string): Promise<void> {
     const { count } = await transaction
       .selectFrom('series')
       .select((expression) => expression.fn.countAll<number>().as('count'))
@@ -521,7 +521,7 @@ export class EntriesService {
   /** A category or method that is not of this home breaks a reference: to the person, it is not there. */
   private async write<Result>(
     userId: string,
-    work: (transaction: HestiaTransaction) => Promise<Result>,
+    work: (transaction: JunoTransaction) => Promise<Result>,
   ): Promise<Result> {
     try {
       return await this.homes.run(userId, work);

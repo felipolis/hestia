@@ -1,4 +1,4 @@
-import type { ErrorCode, FieldProblem } from '@hestia/contracts';
+import type { ErrorCode, FieldProblem } from '@juno/contracts';
 
 /** What the site finds by itself, without an answer from the API. */
 type LocalCode =

@@ -1,6 +1,6 @@
 # Going live
 
-The `infra/production` folder has everything to run Hestia on a server with Docker. The database
+The `infra/production` folder has everything to run Juno on a server with Docker. The database
 stays out of it, on a managed PostgreSQL with automatic backups.
 
 ```
@@ -13,10 +13,10 @@ internet ─▶ Caddy (https) ─▶ web (Next) ─▶ api (Nest) ─▶ Postgre
 Create a PostgreSQL 18 and run this once, as an administrator:
 
 ```sql
-CREATE ROLE hestia_owner LOGIN PASSWORD '…';   -- only creates and changes tables
-CREATE ROLE hestia_app LOGIN PASSWORD '…';     -- the API: never crosses the wall between homes
-CREATE ROLE hestia_worker LOGIN PASSWORD '…';  -- the scheduled jobs
-CREATE DATABASE hestia OWNER hestia_owner;
+CREATE ROLE juno_owner LOGIN PASSWORD '…';   -- only creates and changes tables
+CREATE ROLE juno_app LOGIN PASSWORD '…';     -- the API: never crosses the wall between homes
+CREATE ROLE juno_worker LOGIN PASSWORD '…';  -- the scheduled jobs
+CREATE DATABASE juno OWNER juno_owner;
 ```
 
 Turn on point-in-time recovery (PITR) at the provider. Test a restore before opening to other
@@ -53,5 +53,5 @@ Caddy gets the certificate by itself: the domain only has to point to the server
 ## Before opening to the public
 
 - Have a lawyer review `/privacy` and `/terms`, in both languages.
-- Search for the “Hestia” trademark where you will operate.
+- Search for the “Juno” trademark where you will operate.
 - Set an alarm for `GET /health` of the API and for errors in the logs.

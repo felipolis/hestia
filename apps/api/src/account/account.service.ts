@@ -7,7 +7,7 @@ import type {
   PasskeySummary,
   SessionSummary,
   Ticket,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { Accounts } from '../auth/accounts.js';
@@ -153,8 +153,8 @@ export class AccountService {
       .where('id', '=', userId)
       .execute();
     const text = toBase32(secret);
-    const label = encodeURIComponent(`Hestia:${user.email}`);
-    return { secret: text, uri: `otpauth://totp/${label}?secret=${text}&issuer=Hestia` };
+    const label = encodeURIComponent(`Juno:${user.email}`);
+    return { secret: text, uri: `otpauth://totp/${label}?secret=${text}&issuer=Juno` };
   }
 
   /** Only turns on once the app shows a right code, so nobody locks themselves out. */
@@ -255,7 +255,7 @@ export class AccountService {
       .execute((transaction) => this.sessions.closeOthers(transaction, session.userId, session.id));
   }
 
-  /** Everything Hestia knows about the person, for them to take away (LGPD). */
+  /** Everything Juno knows about the person, for them to take away (LGPD). */
   async export(session: Session): Promise<Record<string, unknown>> {
     const { userId, homeId } = session;
     const user = await this.accounts.getById(userId);

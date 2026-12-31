@@ -108,21 +108,21 @@ ALTER TABLE entries ENABLE ROW LEVEL SECURITY;
 CREATE FUNCTION app_user_id() RETURNS uuid LANGUAGE sql STABLE
   RETURN nullif(current_setting('app.user_id', true), '')::uuid;
 
-CREATE POLICY own ON home_members TO hestia_app USING (user_id = app_user_id());
-CREATE POLICY own ON homes TO hestia_app
+CREATE POLICY own ON home_members TO juno_app USING (user_id = app_user_id());
+CREATE POLICY own ON homes TO juno_app
   USING (id IN (SELECT home_id FROM home_members));
-CREATE POLICY own ON categories TO hestia_app
+CREATE POLICY own ON categories TO juno_app
   USING (home_id IN (SELECT home_id FROM home_members));
-CREATE POLICY own ON payment_methods TO hestia_app
+CREATE POLICY own ON payment_methods TO juno_app
   USING (home_id IN (SELECT home_id FROM home_members));
-CREATE POLICY own ON series TO hestia_app
+CREATE POLICY own ON series TO juno_app
   USING (home_id IN (SELECT home_id FROM home_members));
-CREATE POLICY own ON entries TO hestia_app
+CREATE POLICY own ON entries TO juno_app
   USING (home_id IN (SELECT home_id FROM home_members));
 
-GRANT SELECT, UPDATE ON homes TO hestia_app;
-GRANT SELECT ON home_members TO hestia_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON categories, payment_methods, series, entries TO hestia_app;
+GRANT SELECT, UPDATE ON homes TO juno_app;
+GRANT SELECT ON home_members TO juno_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON categories, payment_methods, series, entries TO juno_app;
 
 -- The only door to a new home, and the only one out: the server cannot join someone else's.
 CREATE FUNCTION create_home(owner uuid) RETURNS uuid
@@ -145,11 +145,11 @@ CREATE FUNCTION delete_user(person uuid) RETURNS void
 $$;
 
 REVOKE EXECUTE ON FUNCTION create_home, delete_user FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION create_home, delete_user TO hestia_app;
-REVOKE DELETE ON users FROM hestia_app;
+GRANT EXECUTE ON FUNCTION create_home, delete_user TO juno_app;
+REVOKE DELETE ON users FROM juno_app;
 
 -- The nightly job writes the next months of what repeats, for every home.
-CREATE POLICY jobs ON series TO hestia_worker USING (true);
-CREATE POLICY jobs ON entries TO hestia_worker USING (true);
-GRANT SELECT, UPDATE ON series TO hestia_worker;
-GRANT SELECT, INSERT ON entries TO hestia_worker;
+CREATE POLICY jobs ON series TO juno_worker USING (true);
+CREATE POLICY jobs ON entries TO juno_worker USING (true);
+GRANT SELECT, UPDATE ON series TO juno_worker;
+GRANT SELECT, INSERT ON entries TO juno_worker;

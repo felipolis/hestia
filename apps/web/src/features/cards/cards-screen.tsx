@@ -1,8 +1,8 @@
 'use client';
 
 import { faBoxArchive, faBoxOpen, faCheck, faPen, faPlus } from '@fortawesome/free-solid-svg-icons';
-import type { PaymentMethod } from '@hestia/contracts';
-import { addMonths, type Month } from '@hestia/money';
+import type { PaymentMethod } from '@juno/contracts';
+import { addMonths, type Month } from '@juno/money';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -105,14 +105,14 @@ export function CardsScreen({ month }: { month: Month }) {
           </EmptyState>
         )}
         <section aria-labelledby="others">
-          <h2 id="others" className="mb-3 font-bold text-2xl">
+          <h2 id="others" className="mb-3 font-semibold text-2xl">
             {t('cards.others')}
           </h2>
           {list(others)}
         </section>
         {archived.length > 0 && (
           <section aria-labelledby="archived">
-            <h2 id="archived" className="mb-3 font-bold text-2xl">
+            <h2 id="archived" className="mb-3 font-semibold text-2xl">
               {t('cards.archivedTitle')}
             </h2>
             {list(archived)}

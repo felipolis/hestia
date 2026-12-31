@@ -10,7 +10,7 @@
     "typecheck": {
       "dependsOn": ["^build"]
     },
-    "@hestia/api#typecheck": {
+    "@juno/api#typecheck": {
       "dependsOn": ["^build", "build"]
     },
     "test": {
@@ -32,7 +32,7 @@
       "cache": false,
       "persistent": true
     },
-    "@hestia/api#dev": {
+    "@juno/api#dev": {
       "dependsOn": ["^build", "build"],
       "cache": false,
       "persistent": true

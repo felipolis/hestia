@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { newEmail, signUp, toComeAlive, watchProblems } from './support/hestia';
+import { newEmail, signUp, toComeAlive, watchProblems } from './support/juno';
 
 test('adds two in a row, makes one repeat later and matches the bank', async ({ page }) => {
   const problems = watchProblems(page);

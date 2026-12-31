@@ -2,40 +2,41 @@
 
 <img src="apps/web/src/app/icon.png" alt="" width="88">
 
-# Hestia
+# Juno
 
-**Your money, month by month, around a warm fire.**
+**Your money, month by month, with a goose on watch.**
 
-Each month is a hearth. The more money is left, the stronger it burns.<br>
-One look at Brasa, the hearth of the house, and you know how the month is going.
+Each month is a pond. The more money is left, the higher the water.<br>
+One look at Juno, the goose who lives there, and you know how the month is going.
 
-[![checks](https://github.com/felipolis/hestia/actions/workflows/checks.yaml/badge.svg)](https://github.com/felipolis/hestia/actions/workflows/checks.yaml)
-[![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-ff5533)](LICENSE)
+[![checks](https://github.com/felipolis/juno/actions/workflows/checks.yaml/badge.svg)](https://github.com/felipolis/juno/actions/workflows/checks.yaml)
+[![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-2f97f0)](LICENSE)
 
 **English** · [Português](README.pt-BR.md)
 
-<img src="docs/images/en/month.png" alt="The month screen: the hearth is lit and shows how much should be left" width="900">
+<img src="docs/images/en/month.png" alt="The month screen: Juno floats on a full pond, next to how much should be left" width="900">
 
 </div>
 
 ## Why
 
 Budgets usually live in a spreadsheet with one tab per month. It works, but it looks like work.
-Hestia keeps the good part, one month at a time, and gives you back the question that matters:
+Juno keeps the good part, one month at a time, and gives you back the question that matters:
 **how much is left?**
 
-It is named after the Greek goddess of the hearth, the center of the house.
+It is named after the Roman goddess whose temple minted coins and gave us the word “money”. Her geese
+once saved Rome by honking in time.
 
 ## What it does
 
 |                                |                                                                                                                                            |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 🔥 **The whole month at once** | What should be left, what is in the account now, what came in, what went out and what is still to pay. The balance carries over by itself. |
+| 🪿 **The whole month at once** | What should be left, what is in the account now, what came in, what went out and what is still to pay. The balance carries over by itself. |
 | 🔁 **Add it once**             | Monthly bills, yearly bills and installments come back on their own. Yearly ones wait at the end of the list until their month.            |
 | 💳 **Cards that know the day** | Tell it when each card closes and is due, and every purchase lands on the right bill.                                                      |
 | 🔭 **A year ahead**            | A twelve-month forecast with everything you already know about.                                                                            |
 | 🗂️ **Your way of looking**     | Group expenses by how they repeat, how you pay, category or status.                                                                        |
-| 📄 **Bring your spreadsheet**  | One tab per month? Hestia reads the file in your browser, without uploading it, and sets everything up.                                    |
+| 📄 **Bring your spreadsheet**  | One tab per month? Juno reads the file in your browser, without uploading it, and sets everything up.                                      |
 | 🌍 **English and Portuguese**  | It follows your browser, and you can switch at any time. Reais, dollars or euros: the currency is a separate choice.                       |
 
 <p align="center">
@@ -47,14 +48,14 @@ It is named after the Greek goddess of the hearth, the center of the house.
 </p>
 
 <p align="center">
-  <img src="docs/images/en/forecast.png" alt="The forecast: a row of hearths, one a month" width="900">
+  <img src="docs/images/en/forecast.png" alt="The forecast: a row of columns of water, one a month" width="900">
 </p>
 
 ## The door stays locked
 
 This is about people's money, so security came first, not last.
 
-- **No link to your bank.** Hestia only knows what you write. Card numbers are never asked for.
+- **No link to your bank.** Juno only knows what you write. Card numbers are never asked for.
 - **Passkeys, an authenticator app and recovery codes**, plus an e-mail code on every new device.
 - **Passwords hashed with Argon2id**, with a key kept outside the database.
 - **Every home behind its own wall**: PostgreSQL itself keeps one apart from another.
@@ -68,8 +69,8 @@ You need [Node 26](https://nodejs.org), [pnpm](https://pnpm.io) and
 [Docker](https://www.docker.com).
 
 ```sh
-git clone https://github.com/felipolis/hestia.git
-cd hestia
+git clone https://github.com/felipolis/juno.git
+cd juno
 pnpm install
 pnpm dev
 ```
@@ -123,7 +124,7 @@ Three rules hold it up:
 | `pnpm clean:all`        | Frees the disk, and keeps your entries   |
 
 `pnpm clean:all` deletes what can be downloaded or built again: dependencies, builds, caches and what
-Hestia leaves in Docker. The database stays. Close your editor and `pnpm dev` first; to come back, run
+Juno leaves in Docker. The database stays. Close your editor and `pnpm dev` first; to come back, run
 `pnpm install` and `pnpm dev`.
 
 ## Taking part
@@ -132,7 +133,7 @@ Ideas, bug reports and pull requests are welcome, in English or Portuguese. Befo
 `pnpm check`. To add a language, copy `apps/web/src/i18n/messages/en.ts`: the types point at
 everything that is missing.
 
-Found a security flaw? Please [report it in private](https://github.com/felipolis/hestia/security/advisories/new).
+Found a security flaw? Please [report it in private](https://github.com/felipolis/juno/security/advisories/new).
 
 ## License
 

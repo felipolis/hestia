@@ -1,4 +1,4 @@
-import type { EmailCodeInput, Locale, SignUpInput, Ticket } from '@hestia/contracts';
+import type { EmailCodeInput, Locale, SignUpInput, Ticket } from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { Database } from '../database/database.js';

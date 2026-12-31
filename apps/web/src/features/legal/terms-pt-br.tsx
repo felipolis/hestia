@@ -3,7 +3,7 @@ export function TermsInPortuguese() {
     <>
       <h1>Termos de uso</h1>
       <p>As regras da casa, em português claro.</p>
-      <h2>O que é a Hestia</h2>
+      <h2>O que é a Juno</h2>
       <p>
         Uma ferramenta para você anotar e acompanhar seu dinheiro. Ela não movimenta valores, não é
         um banco e não dá conselhos de investimento.

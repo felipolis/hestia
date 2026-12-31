@@ -1,4 +1,4 @@
-import type { FieldProblem } from '@hestia/contracts';
+import type { FieldProblem } from '@juno/contracts';
 import { useTranslations } from 'next-intl';
 import { useCallback } from 'react';
 import { Problem } from './problem';

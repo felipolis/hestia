@@ -1,4 +1,4 @@
-import type { PasswordResetInput, PasswordResetResult, Ticket } from '@hestia/contracts';
+import type { PasswordResetInput, PasswordResetResult, Ticket } from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
 import { Database } from '../database/database.js';
 import { EmailSender } from '../emails/email-sender.js';

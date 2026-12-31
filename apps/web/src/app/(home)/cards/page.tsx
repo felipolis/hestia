@@ -1,4 +1,4 @@
-import { monthOf, today } from '@hestia/money';
+import { monthOf, today } from '@juno/money';
 import { CardsScreen } from '@/features/cards/cards-screen';
 import { titled } from '@/i18n/titled';
 import { Preload } from '@/lib/preload';

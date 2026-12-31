@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { newEmail, signUp, toComeAlive, watchProblems } from './support/hestia';
+import { newEmail, signUp, toComeAlive, watchProblems } from './support/juno';
 
 test('from the first visit to a month with income, bills and a paid credit card', async ({
   page,
@@ -22,8 +22,8 @@ test('from the first visit to a month with income, bills and a paid credit card'
   await expect(page).toHaveURL(/\/month/);
   await toComeAlive(page.getByRole('button', { name: 'Entrada', exact: true }));
 
-  const hearth = page.getByRole('region', { name: 'Saldo do mês' });
-  await expect(hearth).toContainText('1.000,00');
+  const pond = page.getByRole('region', { name: 'Saldo do mês' });
+  await expect(pond).toContainText('1.000,00');
 
   const dialog = page.getByRole('dialog');
   await page.getByRole('button', { name: 'Entrada', exact: true }).click();
@@ -35,7 +35,7 @@ test('from the first visit to a month with income, bills and a paid credit card'
   await expect(page.getByRole('option')).toHaveCount(0);
   await dialog.getByRole('button', { name: 'Salvar', exact: true }).click();
   await expect(dialog).toBeHidden();
-  await expect(hearth).toContainText('6.000,00');
+  await expect(pond).toContainText('6.000,00');
 
   await page.getByRole('button', { name: 'Lançar', exact: true }).first().click();
   await dialog.getByLabel('Valor').fill('120000');

@@ -13,7 +13,7 @@ types.setTypeParser(pg.types.builtins.INT8, (text) => {
 // A date is a day of the calendar, not an instant in some time zone.
 types.setTypeParser(pg.types.builtins.DATE, (text) => text);
 
-export type HestiaTransaction = Transaction<Schema>;
+export type JunoTransaction = Transaction<Schema>;
 /** Either the database itself or a transaction already open on it. */
 export type Connection = Kysely<Schema>;
 

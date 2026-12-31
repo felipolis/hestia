@@ -1,4 +1,4 @@
-import type { Locale } from '@hestia/contracts';
+import type { Locale } from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
 import type { Connection } from '../database/database.js';
 import { JobSender } from '../jobs/job-sender.js';

@@ -1,7 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { Logo, Mascot } from '@/design/brand';
+import { Logo } from '@/design/brand';
 import { LanguageSwitch } from '@/features/shell/language-switch';
 import { findMe } from '@/lib/server-api';
 
@@ -20,15 +21,15 @@ export default async function EntranceLayout({ children }: { children: ReactNode
           {children}
         </div>
       </main>
-      {/* The door of the house: an arch with the light on. */}
-      <div aria-hidden className="hidden items-end justify-center overflow-hidden bg-night lg:flex">
-        <div className="flex h-[86%] w-[78%] items-end justify-center rounded-t-full bg-rose px-[9%]">
-          <div className="flex h-[88%] w-full items-end justify-center rounded-t-full bg-honey px-[10%]">
-            <div className="flex h-[86%] w-full items-end justify-center rounded-t-full bg-butter">
-              <Mascot mood="hello" priority className="h-[72%] w-auto" />
-            </div>
-          </div>
-        </div>
+      <div aria-hidden className="relative hidden lg:block">
+        <Image
+          src="/art/pond.webp"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1024px) 100vw, 1px"
+          className="object-cover object-[47%_100%]"
+        />
       </div>
     </div>
   );

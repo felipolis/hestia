@@ -1,12 +1,12 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { Mascot, type Mood } from '@/design/brand';
+import { MascotEgg, type Mood } from '@/design/brand';
 import { useProblemText } from '@/lib/use-problem-text';
 
 export function ScreenTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 pt-2 pb-6">
-      <h1 className="font-extrabold text-4xl tracking-tight sm:text-5xl">{children}</h1>
+      <h1 className="font-semibold text-4xl tracking-tight sm:text-5xl">{children}</h1>
       {aside}
     </header>
   );
@@ -26,8 +26,8 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-card bg-surface px-6 py-10 text-center">
-      <Mascot mood={mood} className="h-36 w-auto" />
-      <h2 className="font-bold text-2xl">{title}</h2>
+      <MascotEgg mood={mood} className="mb-1 h-44" />
+      <h2 className="font-semibold text-2xl">{title}</h2>
       <p className="max-w-sm text-soft">{children}</p>
       {action}
     </div>
@@ -46,7 +46,7 @@ export function LoadProblem({ onRetry, error }: { onRetry: () => void; error: un
         <button
           type="button"
           onClick={onRetry}
-          className="focus-ring min-h-12 rounded-control bg-ember px-5 font-display font-semibold text-coal"
+          className="focus-ring min-h-12 rounded-control bg-beak px-5 font-display font-semibold text-coal"
         >
           {t('common.tryAgain')}
         </button>

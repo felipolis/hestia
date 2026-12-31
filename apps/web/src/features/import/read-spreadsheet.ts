@@ -1,5 +1,5 @@
-import { type ImportInput, LOCALES } from '@hestia/contracts';
-import { type Cents, type Month, parseCents } from '@hestia/money';
+import { type ImportInput, LOCALES } from '@juno/contracts';
+import { type Cents, type Month, parseCents } from '@juno/money';
 import { DATE_FORMATS } from '@/i18n/format';
 
 type Cell = string | number | boolean | Date | null;
@@ -44,7 +44,7 @@ const plain = (cell: Cell | undefined) =>
 
 const isPaidHeader = (name: string) => NAMES.paid.some((paid) => name.startsWith(paid));
 
-/** Finds the months of a spreadsheet with one tab for each, like the one Hestia was born from. */
+/** Finds the months of a spreadsheet with one tab for each, like the one Juno was born from. */
 export function readSpreadsheet(tabs: Tab[]): ImportedMonth[] {
   const months = tabs.flatMap(({ sheet, data }) => {
     const month = monthOfTab(sheet, data);

@@ -2,7 +2,7 @@ import type {
   PasskeyCeremony,
   PasskeyRegistrationInput,
   PasskeyResponseInput,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { Injectable } from '@nestjs/common';
 import {
   type AuthenticationResponseJSON,
@@ -104,7 +104,7 @@ export class Passkeys {
       .execute();
     if (existing.length >= MAX_PASSKEYS) throw new Refusal('LIMIT_REACHED');
     const options = await generateRegistrationOptions({
-      rpName: 'Hestia',
+      rpName: 'Juno',
       rpID: this.rpID,
       userID: new TextEncoder().encode(userId),
       userName: user.email,

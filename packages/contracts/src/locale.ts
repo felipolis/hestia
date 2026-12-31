@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
-/** The languages Hestia speaks. */
+/** The languages Juno speaks. */
 export const LOCALES = ['en', 'pt-BR'] as const;
 export const localeSchema = z.enum(LOCALES);
 export const updateLocaleSchema = z.object({ locale: localeSchema });
 export type Locale = z.infer<typeof localeSchema>;
 
 /** Keeps the language chosen in this browser, for whoever is not signed in. */
-export const LOCALE_COOKIE = 'hestia-locale';
+export const LOCALE_COOKIE = 'juno-locale';
 
 const speaks = (tag: string): Locale | undefined =>
   LOCALES.find((locale) => locale.split('-')[0] === tag.toLowerCase().split('-')[0]);

@@ -1,7 +1,7 @@
 'use client';
 
-import { homeSettingsSchema } from '@hestia/contracts';
-import type { Cents } from '@hestia/money';
+import { homeSettingsSchema } from '@juno/contracts';
+import type { Cents } from '@juno/money';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';

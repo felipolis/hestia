@@ -8,12 +8,12 @@ import {
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { changePasswordSchema, type SessionSummary } from '@hestia/contracts';
+import { changePasswordSchema, type SessionSummary } from '@juno/contracts';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Form } from 'react-aria-components';
-import { Mascot } from '@/design/brand';
+import { MascotEgg } from '@/design/brand';
 import { Button, IconButton } from '@/design/button';
 import { Dialog } from '@/design/dialog';
 import { Field } from '@/design/field';
@@ -75,7 +75,7 @@ function PasswordForm({ onDone }: { onDone: () => void }) {
       validationBehavior="aria"
       className="flex flex-col gap-5"
     >
-      <Mascot mood="guarding" className="mx-auto h-36 w-auto" />
+      <MascotEgg mood="guarding" className="mx-auto h-40" />
       <PasswordField label={t('entrance.newPassword')} value={password} onChange={setPassword} />
       {save.error && <Notice tone="problem">{save.error.message}</Notice>}
       <Button type="submit" size="large" isPending={save.pending}>

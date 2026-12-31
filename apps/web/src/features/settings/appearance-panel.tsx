@@ -1,7 +1,7 @@
 'use client';
 
 import { faCircleHalfStroke, faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
-import { LOCALES } from '@hestia/contracts';
+import { LOCALES } from '@juno/contracts';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Segmented } from '@/design/choices';

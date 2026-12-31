@@ -2,12 +2,12 @@
 
 import { faNoteSticky } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import type { Category, Entry, PaymentMethod } from '@hestia/contracts';
-import { monthOf, today } from '@hestia/money';
+import type { Category, Entry, PaymentMethod } from '@juno/contracts';
+import { monthOf, today } from '@juno/money';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import { Button as AriaButton, Checkbox } from 'react-aria-components';
-import { HearthMark } from '@/design/brand';
+import { GoldenEgg } from '@/design/brand';
 import { Money } from '@/design/money';
 import { CategoryTile, ColorDot } from '@/design/swatches';
 import { useFormat } from '@/i18n/use-format';
@@ -30,7 +30,7 @@ function isOverdue({ direction, date, month, paid }: Entry, method?: PaymentMeth
   return monthOf(date) === month && date < today();
 }
 
-/** An arch that lights up when the entry is paid. */
+/** An egg that turns to gold when the entry is paid. */
 function PaidCheck({ entry, onChange }: { entry: Entry; onChange: (paid: boolean) => void }) {
   const t = useTranslations('entry');
   const done = entry.direction === 'income' ? 'received' : 'paid';
@@ -43,12 +43,12 @@ function PaidCheck({ entry, onChange }: { entry: Entry; onChange: (paid: boolean
     >
       <span
         className={clsx(
-          'relative h-7.5 w-7 rounded-arch transition-colors',
+          'relative h-8 w-6.5 rounded-egg transition-colors',
           'group-data-[focus-visible]:outline-3 group-data-[focus-visible]:outline-iris group-data-[focus-visible]:outline-offset-2',
-          !entry.paid && 'border-2 border-edge group-data-[hovered]:border-ember',
+          !entry.paid && 'border-2 border-edge group-data-[hovered]:border-beak',
         )}
       >
-        {entry.paid && <HearthMark className="h-full w-full motion-safe:animate-rise" />}
+        {entry.paid && <GoldenEgg className="h-full w-full motion-safe:animate-hatch" />}
       </span>
     </Checkbox>
   );
@@ -98,7 +98,7 @@ export function EntryRow({
           {/* The category goes last: when there is no room, its picture still tells it. */}
           <span className="truncate">
             {repeat && <span className="@2xl:hidden">{repeat} · </span>}
-            <span className={clsx(isLate && 'font-semibold text-ember-ink')}>{day}</span>
+            <span className={clsx(isLate && 'font-semibold text-alarm-ink')}>{day}</span>
             <span className={clsx(day && '@max-[22rem]:hidden')}>
               {day && ' · '}
               {category?.name ?? t('groups.noCategory')}
@@ -118,7 +118,7 @@ export function EntryRow({
       <p className="text-right">
         <Money
           cents={entry.amount}
-          className={clsx('font-bold font-display text-lg', entry.estimated && 'text-soft')}
+          className={clsx('font-semibold font-display text-lg', entry.estimated && 'text-soft')}
         />
         {entry.estimated && <span className="block text-soft text-xs">{t('entry.estimated')}</span>}
       </p>

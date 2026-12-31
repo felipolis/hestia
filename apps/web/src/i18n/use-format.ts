@@ -1,6 +1,6 @@
 'use client';
 
-import { type Currency, DEFAULT_CURRENCIES } from '@hestia/contracts';
+import { type Currency, DEFAULT_CURRENCIES } from '@juno/contracts';
 import { useLocale } from 'next-intl';
 import { createContext, useContext } from 'react';
 import { FORMATS, type Format } from './format';

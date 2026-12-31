@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
-import { Database, type HestiaTransaction } from './database.js';
+import { Database, type JunoTransaction } from './database.js';
 
 /** Who is asking, and the home whose money they are looking at. */
 export interface HomeMember {
@@ -15,7 +15,7 @@ export class HomeDatabase {
 
   run<Result>(
     userId: string,
-    work: (transaction: HestiaTransaction) => Promise<Result>,
+    work: (transaction: JunoTransaction) => Promise<Result>,
   ): Promise<Result> {
     return this.database.transaction().execute(async (transaction) => {
       await sql`SELECT set_config('app.user_id', ${userId}, true)`.execute(transaction);

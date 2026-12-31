@@ -1,6 +1,6 @@
 'use client';
 
-import type { ConfirmIdentityInput, Me } from '@hestia/contracts';
+import type { ConfirmIdentityInput, Me } from '@juno/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { createContext, type ReactNode, useContext, useRef, useState } from 'react';

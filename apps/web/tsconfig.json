@@ -1,5 +1,5 @@
 {
-  "extends": "@hestia/tsconfig/react.json",
+  "extends": "@juno/tsconfig/react.json",
   "compilerOptions": {
     "allowJs": false,
     "incremental": true,

@@ -2,8 +2,8 @@
 
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import type { Entry } from '@hestia/contracts';
-import type { Month } from '@hestia/money';
+import type { Entry } from '@juno/contracts';
+import type { Month } from '@juno/money';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';

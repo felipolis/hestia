@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { newEmail, signUp, toComeAlive, watchProblems } from './support/hestia';
+import { newEmail, signUp, toComeAlive, watchProblems } from './support/juno';
 
-test('a yearly bill waits out of the sum and lights up in its month', async ({ page }) => {
+test('a yearly bill waits out of the sum and comes back in its month', async ({ page }) => {
   const problems = watchProblems(page);
   await signUp(page, newEmail());
   await page.getByRole('button', { name: 'Continuar' }).click();
@@ -27,10 +27,10 @@ test('a yearly bill waits out of the sum and lights up in its month', async ({ p
   await expect(dialog).toBeHidden();
 
   const yearly = page.getByRole('region', { name: 'Anuais' });
-  const hearth = page.getByRole('region', { name: 'Saldo do mês' });
+  const pond = page.getByRole('region', { name: 'Saldo do mês' });
   await expect(yearly.getByRole('listitem')).toContainText(`volta em ${name}`);
   await expect(yearly.getByRole('checkbox')).toHaveCount(0);
-  await expect(hearth).not.toContainText('1.200,00');
+  await expect(pond).not.toContainText('1.200,00');
 
   await yearly.getByRole('button', { name: /1 esperando/ }).click();
   await expect(yearly.getByRole('listitem')).toBeHidden();
@@ -41,7 +41,7 @@ test('a yearly bill waits out of the sum and lights up in its month', async ({ p
     await expect(page).not.toHaveURL(address);
   }
   await expect(page.getByRole('checkbox', { name: 'Pago: IPVA' })).toBeVisible();
-  await expect(hearth).toContainText('1.200,00');
+  await expect(pond).toContainText('1.200,00');
 
   await page.goto('/repeats');
   await expect(page.getByRole('region', { name: 'Sai todo ano' })).toContainText(name);

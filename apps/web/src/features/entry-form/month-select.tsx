@@ -1,7 +1,7 @@
 'use client';
 
-import { FORECAST_MONTHS } from '@hestia/contracts';
-import { addMonths, type Month, monthOf, monthRange, today } from '@hestia/money';
+import { FORECAST_MONTHS } from '@juno/contracts';
+import { addMonths, type Month, monthOf, monthRange, today } from '@juno/money';
 import { Select } from '@/design/select';
 import { useFormat } from '@/i18n/use-format';
 

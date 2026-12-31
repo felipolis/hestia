@@ -1,4 +1,4 @@
-import { chooseLocale, LOCALE_COOKIE } from '@hestia/contracts';
+import { chooseLocale, LOCALE_COOKIE } from '@juno/contracts';
 import { cookies, headers } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
 import { findMe, hasSession } from '@/lib/server-api';

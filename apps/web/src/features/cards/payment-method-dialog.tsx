@@ -7,7 +7,7 @@ import {
   type PaymentKind,
   type PaymentMethod,
   paymentMethodInputSchema,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';

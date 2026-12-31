@@ -8,9 +8,9 @@ import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
 const tones = {
-  problem: { icon: faTriangleExclamation, className: 'bg-ember text-coal', role: 'alert' },
+  problem: { icon: faTriangleExclamation, className: 'bg-alarm text-coal', role: 'alert' },
   good: { icon: faCircleCheck, className: 'bg-mint text-coal', role: 'status' },
-  tip: { icon: faCircleInfo, className: 'bg-butter text-coal', role: undefined },
+  tip: { icon: faCircleInfo, className: 'bg-shell text-coal', role: undefined },
 } as const;
 
 export function Notice({ tone, children }: { tone: keyof typeof tones; children: ReactNode }) {

@@ -1,4 +1,4 @@
-import { chooseLocale, LOCALE_COOKIE, type Locale } from '@hestia/contracts';
+import { chooseLocale, LOCALE_COOKIE, type Locale } from '@juno/contracts';
 import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
 import type { Request } from 'express';
 

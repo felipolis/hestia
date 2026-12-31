@@ -27,7 +27,7 @@ jobs:
       - run: pnpm check
       - run: pnpm build
       - run: pnpm test:integration
-      - run: pnpm --filter @hestia/web exec playwright install --with-deps msedge
+      - run: pnpm --filter @juno/web exec playwright install --with-deps msedge
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v7
         if: failure()

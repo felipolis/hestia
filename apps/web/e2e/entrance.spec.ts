@@ -6,7 +6,7 @@ import {
   readCode,
   signUp,
   watchProblems,
-} from './support/hestia';
+} from './support/juno';
 
 test('authenticator and passkey protect the way in', async ({ page, browser }) => {
   const problems = watchProblems(page);
@@ -40,11 +40,11 @@ test('authenticator and passkey protect the way in', async ({ page, browser }) =
   await page.getByRole('button', { name: 'Já guardei' }).click();
 
   // From now on the app is asked for on every device, known or not.
-  await other.context().clearCookies({ name: 'hestia-session' });
+  await other.context().clearCookies({ name: 'juno-session' });
   await signIn();
   await other.getByLabel('Código').fill(authenticatorCode(secret, 1));
   await expect(other).toHaveURL(/\/month/);
-  await other.context().clearCookies({ name: 'hestia-session' });
+  await other.context().clearCookies({ name: 'juno-session' });
   await signIn();
   await other.getByRole('button', { name: 'Estou sem o aplicativo' }).click();
   await other.getByLabel('Código de recuperação').fill(recoveryCode);

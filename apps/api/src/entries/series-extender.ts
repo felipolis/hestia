@@ -1,4 +1,4 @@
-import { addMonths } from '@hestia/money';
+import { addMonths } from '@juno/money';
 import type { Selectable } from 'kysely';
 import type { Database } from '../database/database.js';
 import type { Schema } from '../database/schema.js';

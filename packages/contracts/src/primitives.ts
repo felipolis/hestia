@@ -1,4 +1,4 @@
-import { isMonth, MAX_CENTS } from '@hestia/money';
+import { isMonth, MAX_CENTS } from '@juno/money';
 import { z } from 'zod';
 import { type FieldProblemCode, problem } from './errors.js';
 

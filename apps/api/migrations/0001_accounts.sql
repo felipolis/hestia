@@ -80,5 +80,5 @@ CREATE TABLE rate_limits (
 );
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON
-  users, recovery_codes, passkeys, sessions, known_devices, tickets, rate_limits TO hestia_app;
-GRANT SELECT, DELETE ON sessions, known_devices, tickets, rate_limits TO hestia_worker;
+  users, recovery_codes, passkeys, sessions, known_devices, tickets, rate_limits TO juno_app;
+GRANT SELECT, DELETE ON sessions, known_devices, tickets, rate_limits TO juno_worker;

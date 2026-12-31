@@ -13,7 +13,7 @@ function tab(sheet: string, cells: Record<string, string | number | boolean>): T
   return { sheet, data };
 }
 
-/** The same places as in the spreadsheet that Hestia replaces. */
+/** The same places as in the spreadsheet that Juno replaces. */
 const october = {
   ...{ B2: 'Outubro', D2: 2025 },
   ...{ B6: 'SALDO TOTAL', B7: 1489.5, F6: 'ENTRADAS', F7: 5200 },

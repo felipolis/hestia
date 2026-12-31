@@ -1,4 +1,4 @@
-import type { MonthBalance } from '@hestia/money';
+import type { MonthBalance } from '@juno/money';
 import { z } from 'zod';
 import { problem } from './errors.js';
 import {
@@ -30,7 +30,7 @@ export const repeatSchema = z.discriminatedUnion('kind', [
     .object({
       kind: z.literal('installments'),
       count: z.int().min(2, problem('tooFewInstallments')).max(MAX_INSTALLMENTS),
-      /** Which installment the first month holds: 4 when three were paid before Hestia. */
+      /** Which installment the first month holds: 4 when three were paid before Juno. */
       startAt: z.int().min(1),
       amountIs: z.enum(['total', 'each']),
     })

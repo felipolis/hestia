@@ -3,9 +3,9 @@ import {
   DEFAULT_CURRENCIES,
   type Locale,
   type PaymentMethodInput,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { sql } from 'kysely';
-import type { HestiaTransaction } from '../database/database.js';
+import type { JunoTransaction } from '../database/database.js';
 
 type Starter = Omit<CategoryInput, 'name'> & { name: Record<Locale, string> };
 const CATEGORIES: Starter[] = [
@@ -21,7 +21,7 @@ const CATEGORIES: Starter[] = [
     direction: 'expense',
     name: { en: 'Eating out', 'pt-BR': 'Comer fora' },
     icon: 'restaurant',
-    color: 'ember',
+    color: 'tangerine',
   },
   { direction: 'expense', name: { en: 'Car', 'pt-BR': 'Carro' }, icon: 'car', color: 'slate' },
   { direction: 'expense', name: { en: 'Health', 'pt-BR': 'Saúde' }, icon: 'health', color: 'teal' },
@@ -63,7 +63,7 @@ const PAYMENT_METHODS: PaymentMethodInput[] = [
 
 /** The home a new person finds, in their language: a few categories and ways to pay to change. */
 export async function addStarterSetup(
-  transaction: HestiaTransaction,
+  transaction: JunoTransaction,
   userId: string,
   locale: Locale,
 ): Promise<void> {

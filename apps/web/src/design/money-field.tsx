@@ -1,6 +1,6 @@
 'use client';
 
-import { type Cents, MAX_CENTS } from '@hestia/money';
+import { type Cents, MAX_CENTS } from '@juno/money';
 import clsx from 'clsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Input, Label, TextField } from 'react-aria-components';
@@ -84,7 +84,7 @@ export function MoneyField({
           }}
           className={clsx(
             inputClass,
-            big ? 'min-h-18 font-bold font-display text-4xl' : 'font-semibold',
+            big ? 'min-h-18 font-semibold font-display text-4xl' : 'font-semibold',
             // “US$” takes more room than “R$”.
             format.symbol.length > 2 ? (big ? 'pl-17' : 'pl-13') : big ? 'pl-14' : 'pl-11',
           )}

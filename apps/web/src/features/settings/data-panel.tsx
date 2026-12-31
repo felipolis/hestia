@@ -2,7 +2,7 @@
 
 import { faDownload, faFileImport, faPen } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { homeSettingsSchema } from '@hestia/contracts';
+import { homeSettingsSchema } from '@juno/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -35,7 +35,7 @@ export function DataPanel() {
     const file = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(file);
-    link.download = 'hestia.json';
+    link.download = 'juno.json';
     link.click();
     URL.revokeObjectURL(link.href);
     toast(t('downloaded'));

@@ -17,6 +17,6 @@ CREATE TABLE imports (
   PRIMARY KEY (home_id, id)
 );
 ALTER TABLE imports ENABLE ROW LEVEL SECURITY;
-CREATE POLICY own ON imports TO hestia_app
+CREATE POLICY own ON imports TO juno_app
   USING (home_id IN (SELECT home_id FROM home_members));
-GRANT SELECT, INSERT ON imports TO hestia_app;
+GRANT SELECT, INSERT ON imports TO juno_app;

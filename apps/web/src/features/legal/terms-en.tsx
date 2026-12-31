@@ -3,7 +3,7 @@ export function TermsInEnglish() {
     <>
       <h1>Terms of use</h1>
       <p>The rules of the house, in plain English.</p>
-      <h2>What Hestia is</h2>
+      <h2>What Juno is</h2>
       <p>
         A tool for you to write down and follow your money. It doesn’t move any funds, it isn’t a
         bank and it doesn’t give investment advice.

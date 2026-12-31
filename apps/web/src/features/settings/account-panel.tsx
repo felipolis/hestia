@@ -6,7 +6,7 @@ import {
   emailCodeSchema,
   type Ticket,
   updateProfileSchema,
-} from '@hestia/contracts';
+} from '@juno/contracts';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';

@@ -1,8 +1,8 @@
 'use client';
 
 import { faCalendarDay, faRepeat, faScissors, faTag } from '@fortawesome/free-solid-svg-icons';
-import { MAX_INSTALLMENTS } from '@hestia/contracts';
-import { splitCents } from '@hestia/money';
+import { MAX_INSTALLMENTS } from '@juno/contracts';
+import { splitCents } from '@juno/money';
 import { useTranslations } from 'next-intl';
 import { Segmented, Switch } from '@/design/choices';
 import { Select } from '@/design/select';

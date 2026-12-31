@@ -1,6 +1,6 @@
 'use client';
 
-import type { Category, Entry, PaymentMethod } from '@hestia/contracts';
+import type { Category, Entry, PaymentMethod } from '@juno/contracts';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { EntryRow } from '@/features/month/entry-row';
@@ -94,7 +94,7 @@ export function MonthDemo() {
   const named = entries.map((each) => ({ ...each, description: t(`demo.${each.description}`) }));
   const groups = groupEntries(named, 'repeat', { categories, paymentMethods: METHODS });
   return (
-    <div className="flex flex-col gap-3 rounded-[2rem] bg-rose p-3 sm:p-5">
+    <div className="flex flex-col gap-3 rounded-[2rem] bg-mint p-3 sm:p-5">
       <p className="px-2 py-1 font-display font-semibold text-coal text-xl" aria-live="polite">
         {missing > 0 ? t('toPay', { amount: format.money(missing) }) : t('allPaid')}
       </p>
@@ -104,7 +104,7 @@ export function MonthDemo() {
           aria-label={heading && groupName(heading)}
           className="rounded-card bg-surface pt-3"
         >
-          <h3 className="px-5 font-bold">{heading && groupName(heading)}</h3>
+          <h3 className="px-5 font-semibold">{heading && groupName(heading)}</h3>
           <ul className="divide-y-2 divide-sunken pb-1.5">
             {inside.map((each) => (
               <EntryRow

@@ -1,1 +1,1 @@
-{ "extends": "@hestia/tsconfig/node.json", "include": ["src"], "exclude": ["src/**/*.test.ts"] }
+{ "extends": "@juno/tsconfig/node.json", "include": ["src"], "exclude": ["src/**/*.test.ts"] }

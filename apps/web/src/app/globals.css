@@ -3,7 +3,7 @@
 @import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
 
 /*
- * The colors of Hestia. Names say what a color is for (paper, ink) or what it is (ember, honey).
+ * The colors of Juno. Names say what a color is for (paper, ink) or what it is (pond, beak).
  * Each one holds its light and its dark value; `color-scheme` picks which.
  */
 @theme static {
@@ -12,50 +12,68 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-paper: light-dark(#f8edf2, #1a0a1e);
-  --color-surface: light-dark(#ffffff, #29122f);
-  --color-sunken: light-dark(#f1e0e9, #200d25);
-  --color-line: light-dark(#ebd6e1, #43224c);
-  --color-edge: light-dark(#a07d9f, #8d6a96);
-  --color-ink: light-dark(#2e0f33, #fcecf4);
-  --color-soft: light-dark(#705375, #c8abd0);
+  --color-paper: light-dark(#eef6fc, #0a1829);
+  --color-surface: light-dark(#ffffff, #14293f);
+  --color-sunken: light-dark(#dfecf6, #0f2033);
+  --color-line: light-dark(#cbdfee, #274562);
+  --color-edge: light-dark(#7490a8, #6385a5);
+  --color-ink: light-dark(#10294a, #eef7ff);
+  --color-soft: light-dark(#4a6583, #a5c0d9);
 
-  /* The room at night: the same in both themes, a step lighter in the dark one. */
-  --color-night: light-dark(#2e0f33, #3a1641);
-  --color-plum: light-dark(#4a1d50, #54255c);
-  --color-moonlight: #fcecf4;
-  --color-dusk: #d3b3da;
+  /* The air over the pond: day in the light theme, night in the dark one. */
+  --color-sky-far: light-dark(#b5e3ff, #14345a);
+  --color-sky-near: light-dark(#daf1ff, #1d4877);
+  --color-sky-soft: light-dark(#2c577f, #a9cdea);
+  --color-hill: light-dark(#8fd47f, #23605a);
+  --color-hill-near: light-dark(#74c265, #1c504c);
+  --color-sun: light-dark(#ffc233, #eef7ff);
+  --color-cloud: light-dark(#ffffffcc, #ffffff1f);
+  --color-sand: light-dark(#f0d59d, #8a7a5e);
+  --color-pond: light-dark(#2f97f0, #3f9df0);
+  --color-pond-far: light-dark(#6bb9f7, #2a72c4);
 
-  --color-ember: #ff5533;
-  --color-ember-ink: light-dark(#bd3214, #ff8f75);
-  --color-honey: #ffb52e;
-  --color-butter: #fff0b8;
+  /* Deep water: the same in both themes, a step lighter in the dark one. */
+  --color-lake: light-dark(#12335c, #17406f);
+  --color-lake-soft: light-dark(#1f4a7c, #235590);
+  --color-foam: #eef7ff;
+  --color-mist: #a9cdea;
+  --color-day: #b5e3ff;
+
+  --color-beak: #ff952e;
+  --color-alarm: #ff7a66;
+  --color-alarm-ink: light-dark(#b32d1c, #ff9c8c);
+  --color-shell: #fff1c2;
+  --color-mint: #bfeccb;
+  --color-coal: #10294a;
+
+  /* What a person may give to a category or a card. */
+  --color-tangerine: #ff7a45;
+  --color-honey: #ffc233;
   --color-moss: #86b94f;
   --color-teal: #1fa187;
-  --color-teal-ink: light-dark(#0f6d5a, #5fd4bb);
-  --color-mint: #bfe9dc;
   --color-sky: #4fb6e8;
   --color-iris: #7f86ff;
   --color-grape: #8a3fa0;
-  --color-rose: #ff9ebb;
+  --color-rose: #ffb3c4;
   --color-clay: #b9643f;
-  --color-slate: #7d7093;
-  --color-coal: #2e0f33;
+  --color-slate: #6b7f96;
 
-  --font-display: var(--font-gabarito), system-ui, sans-serif;
+  --font-display: var(--font-fredoka), system-ui, sans-serif;
   --font-sans: var(--font-figtree), system-ui, sans-serif;
 
   --radius-control: 1rem;
   --radius-card: 1.75rem;
-  /* The mouth of the hearth: round above, almost straight below. */
-  --radius-arch: 999px 999px 0.5rem 0.5rem;
+  /* The egg: the signature of the house. */
+  --radius-egg: 50% 50% 50% 50% / 60% 60% 40% 40%;
 
-  --shadow-lift: 0 2px 0 light-dark(#e6cedb, #140717);
-  --shadow-float: 0 24px 60px -12px rgb(46 15 51 / 0.35);
+  --shadow-lift: 0 2px 0 light-dark(#cbdfee, #071321);
+  --shadow-float: 0 24px 60px -12px rgb(16 41 74 / 0.35);
 
   --animate-rise: rise 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
   --animate-fade: fade 0.2s ease-out;
-  --animate-breathe: breathe 4s ease-in-out infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+  --animate-ripple: ripple 9s linear infinite;
+  --animate-hatch: hatch 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
 
   @keyframes rise {
     from {
@@ -68,9 +86,19 @@
       opacity: 0;
     }
   }
-  @keyframes breathe {
+  @keyframes bob {
     50% {
-      transform: scale(1.018, 0.988);
+      transform: translateY(-2.5%) rotate(-1.2deg);
+    }
+  }
+  @keyframes ripple {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes hatch {
+    from {
+      transform: scale(0.5) rotate(-14deg);
     }
   }
 }

@@ -1,23 +1,23 @@
-import type { CreateEntryInput, Entry, HomeSetup, MonthView, Series } from '@hestia/contracts';
-import { addMonths, monthOf, today } from '@hestia/money';
+import type { CreateEntryInput, Entry, HomeSetup, MonthView, Series } from '@juno/contracts';
+import { addMonths, monthOf, today } from '@juno/money';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { type Browser, Hestia } from './support/hestia.js';
+import { type Browser, Juno } from './support/juno.js';
 
 const now = monthOf(today());
 const next = (months: number) => addMonths(now, months);
 
-let hestia: Hestia;
+let juno: Juno;
 let marina: Browser;
 let people = 0;
 
 beforeAll(async () => {
-  hestia = await Hestia.start();
-  marina = await hestia.newPerson('marina@example.com');
+  juno = await Juno.start();
+  marina = await juno.newPerson('marina@example.com');
 });
-afterAll(() => hestia.stop());
+afterAll(() => juno.stop());
 
-const newPerson = () => hestia.newPerson(`person-${people++}@example.com`);
+const newPerson = () => juno.newPerson(`person-${people++}@example.com`);
 
 function entry(changes: Partial<CreateEntryInput> = {}): CreateEntryInput {
   return {
@@ -250,10 +250,10 @@ describe('what repeats', () => {
     });
     // As if written a month ago: the last month was still out of reach.
     const last = '(SELECT max(id::text)::uuid FROM series)';
-    await hestia.owner.query(`DELETE FROM entries WHERE month = $1 AND series_id = ${last}`, [
+    await juno.owner.query(`DELETE FROM entries WHERE month = $1 AND series_id = ${last}`, [
       next(24),
     ]);
-    await hestia.owner.query(`UPDATE series SET next_occurrence = 24 WHERE id = ${last}`);
+    await juno.owner.query(`UPDATE series SET next_occurrence = 24 WHERE id = ${last}`);
     const { extendSeries } = await import('../dist/entries/series-extender.js');
     const { Database } = await import('../dist/database/database.js');
     const worker = new Database(process.env.WORKER_DATABASE_URL ?? '');
@@ -270,11 +270,11 @@ describe('what repeats', () => {
       repeat: { kind: 'monthly', variable: true, until: null },
     });
     // As if the series had been written five months ago.
-    await hestia.owner.query(
+    await juno.owner.query(
       `DELETE FROM entries WHERE month > $1 AND series_id = (SELECT max(id::text)::uuid FROM series)`,
       [next(19)],
     );
-    await hestia.owner.query(
+    await juno.owner.query(
       'UPDATE series SET next_occurrence = 20 WHERE id = (SELECT max(id::text)::uuid FROM series)',
     );
     const { extendSeries } = await import('../dist/entries/series-extender.js');
@@ -446,12 +446,12 @@ describe('homes are apart', () => {
     ]) {
       expect(await count(table), table).toBe(0);
     }
-    const { rows } = await hestia.owner.query(
+    const { rows } = await juno.owner.query(
       `SELECT id FROM users WHERE email = 'marina@example.com'`,
     );
     await app.query(`SELECT set_config('app.user_id', $1, false)`, [rows[0].id]);
     expect(await count('homes')).toBe(1);
-    const other = await hestia.owner.query('SELECT id FROM homes ORDER BY id DESC LIMIT 1');
+    const other = await juno.owner.query('SELECT id FROM homes ORDER BY id DESC LIMIT 1');
     await expect(
       app.query(
         `INSERT INTO entries (home_id, direction, description, amount, month)

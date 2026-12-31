@@ -18,7 +18,7 @@ export function Panel({
       className="flex flex-col gap-5 rounded-card bg-surface p-5 sm:p-7"
     >
       <header>
-        <h2 id={`${id}-title`} className="font-bold text-2xl">
+        <h2 id={`${id}-title`} className="font-semibold text-2xl">
           {title}
         </h2>
         {description && <p className="mt-1 text-soft">{description}</p>}

@@ -1,6 +1,6 @@
 'use client';
 
-import type { Cents, MonthBalance } from '@hestia/money';
+import type { Cents, MonthBalance } from '@juno/money';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import { Money } from '@/design/money';
@@ -23,7 +23,7 @@ function Figure({
   return (
     <div className={clsx('flex flex-col rounded-card px-5 py-4 text-coal', className)}>
       <dt className="font-semibold">{label}</dt>
-      <dd className="font-display font-extrabold text-3xl tracking-tight xl:text-4xl">
+      <dd className="font-display font-semibold text-3xl tracking-tight xl:text-4xl">
         <Money cents={cents} />
       </dd>
       <dd className="mt-auto pt-3 text-sm">
@@ -73,7 +73,7 @@ export function MonthFigures({ balance }: { balance: MonthBalance }) {
         detail={describeExpense()}
         className="bg-rose"
       />
-      <Figure label={t('balance')} cents={result} detail={describeResult()} className="bg-butter" />
+      <Figure label={t('balance')} cents={result} detail={describeResult()} className="bg-shell" />
     </dl>
   );
 }

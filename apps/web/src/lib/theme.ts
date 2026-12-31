@@ -1,4 +1,4 @@
-export const THEME_COOKIE = 'hestia-theme';
+export const THEME_COOKIE = 'juno-theme';
 export type Theme = 'system' | 'light' | 'dark';
 
 export function readTheme(value: string | undefined): Theme {
