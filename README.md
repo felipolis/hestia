@@ -121,11 +121,11 @@ Three rules hold it up:
 | `pnpm test:e2e`         | The whole site in a browser (Edge)       |
 | `pnpm format`           | Tidies the style of the code             |
 | `pnpm infra:down`       | Turns the local database and mailbox off |
-| `pnpm clean:all`        | Frees the disk, and keeps your entries   |
+| `pnpm clean:all`        | Deletes it all, the database included    |
 
-`pnpm clean:all` deletes what can be downloaded or built again: dependencies, builds, caches and what
-Juno leaves in Docker. The database stays. Close your editor and `pnpm dev` first; to come back, run
-`pnpm install` and `pnpm dev`.
+`pnpm clean:all` deletes dependencies, builds, caches and all that Juno leaves in Docker, **including
+the local database, with its accounts and entries**. Close your editor and `pnpm dev` first; to come
+back, run `pnpm install` and `pnpm dev`.
 
 ## Taking part
 

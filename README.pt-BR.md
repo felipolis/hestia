@@ -122,10 +122,10 @@ Três regras sustentam tudo:
 | `pnpm test:e2e`         | O site inteiro em um navegador (Edge)  |
 | `pnpm format`           | Arruma o estilo do código              |
 | `pnpm infra:down`       | Desliga o banco e o e-mail locais      |
-| `pnpm clean:all`        | Libera o disco e guarda os lançamentos |
+| `pnpm clean:all`        | Apaga tudo, inclusive o banco          |
 
-O `pnpm clean:all` apaga o que dá para baixar ou montar de novo: dependências, builds, caches e o que
-a Juno deixa no Docker. O banco fica. Feche antes o editor e o `pnpm dev`; para voltar, rode
+O `pnpm clean:all` apaga dependências, builds, caches e tudo o que a Juno deixa no Docker, **inclusive o
+banco local, com as contas e os lançamentos**. Feche antes o editor e o `pnpm dev`; para voltar, rode
 `pnpm install` e `pnpm dev`.
 
 ## Participe
