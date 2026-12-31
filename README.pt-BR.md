@@ -115,14 +115,14 @@ Três regras sustentam tudo:
 - Uma casa nunca vê a outra, mesmo que o código erre (row-level security).
 - E-mails e tarefas entram na fila na mesma transação que os causou.
 
-| Comando                 | O que faz                              |
-| ----------------------- | -------------------------------------- |
-| `pnpm check`            | Estilo, tipos e testes rápidos         |
-| `pnpm test:integration` | A API de verdade contra o PostgreSQL   |
-| `pnpm test:e2e`         | O site inteiro em um navegador (Edge)  |
-| `pnpm format`           | Arruma o estilo do código              |
-| `pnpm infra:down`       | Desliga o banco e o e-mail locais      |
-| `pnpm clean:all`        | Apaga tudo, inclusive o banco          |
+| Comando                 | O que faz                             |
+| ----------------------- | ------------------------------------- |
+| `pnpm check`            | Estilo, tipos e testes rápidos        |
+| `pnpm test:integration` | A API de verdade contra o PostgreSQL  |
+| `pnpm test:e2e`         | O site inteiro em um navegador (Edge) |
+| `pnpm format`           | Arruma o estilo do código             |
+| `pnpm infra:down`       | Desliga o banco e o e-mail locais     |
+| `pnpm clean:all`        | Apaga tudo, inclusive o banco         |
 
 O `pnpm clean:all` apaga dependências, builds, caches e tudo o que a Juno deixa no Docker, **inclusive o
 banco local, com as contas e os lançamentos**. Feche antes o editor e o `pnpm dev`; para voltar, rode
